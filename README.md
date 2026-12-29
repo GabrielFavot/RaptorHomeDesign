@@ -1,0 +1,48 @@
+# 🏡 Raptor Home Design
+
+**Construisez votre maison, meuble par meuble, et transformez-la en tableau de bord Home Assistant vivant.**
+
+Raptor Home Design est un projet libre de création de plans 3D isométriques, dans un style miniature cosy. L'objectif : dessiner une maison, la meubler facilement, l'exporter, puis piloter la domotique directement depuis le plan.
+
+> **Statut : conception — pas encore installable.** Aucun éditeur ou module Home Assistant fonctionnel n'est publié à ce stade. Les fonctionnalités ci-dessous sont les objectifs du projet, et non une liste de capacités déjà disponibles.
+
+## Un parcours en trois étapes
+
+1. **Créer** : dans un éditeur autonome (navigateur/HTML puis application PC), construire les pièces aux dimensions souhaitées, ajouter portes, fenêtres, meubles et éclairages.
+2. **Exporter** : enregistrer la maison dans un fichier portable `.raptorhome`, sans compte ni code à écrire.
+3. **Connecter** : importer ce fichier dans le futur module Raptor Home Design pour Home Assistant, associer les objets aux entités et ajouter la carte interactive au Dashboard.
+
+## Les fonctionnalités prévues
+
+| Éditeur de maison | Plan interactif |
+| --- | --- |
+| Murs, pièces, fenêtres, poutres, escaliers | Lumières et ombres dynamiques |
+| Catalogue de meubles et d'accessoires | RGB, variateurs et guirlandes WLED |
+| Déplacement, rotation, dimensions, couleurs | Volets animés selon leur position |
+| Vue 3D isométrique et vue de construction | États et commandes tactiles des appareils |
+| Plusieurs étages, sauvegardes et export | Mise à jour des états Home Assistant en temps réel |
+| Nouveaux packs de meubles au fil des versions | Import et mise à jour du plan sans tout recommencer |
+
+L'interface privilégiera le glisser-déposer, les gros contrôles et les réglages visuels. Aucun YAML nécessaire pour créer une maison.
+
+## Documentation
+
+- [Guide de démarrage et installation prévue](docs/DEMARRAGE.md)
+- [Architecture et format de fichier](docs/ARCHITECTURE.md)
+- [Direction artistique et catalogue](docs/DESIGN.md)
+- [Feuille de route](ROADMAP.md)
+- [Mises à jour et notifications](docs/MISES_A_JOUR.md)
+- [Journal des changements](CHANGELOG.md)
+- [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md)
+
+## Suivre le projet
+
+Cliquez sur **Watch → Custom → Releases** en haut de ce dépôt pour recevoir les annonces de nouvelles versions. Les futures versions installables seront publiées dans [Releases](https://github.com/Inter-Raptor/RaptorHomeDesign/releases).
+
+Les idées, retours et problèmes peuvent être déposés dans [Issues](https://github.com/Inter-Raptor/RaptorHomeDesign/issues).
+
+## Licence
+
+MIT — [voir la licence](LICENSE). Les modèles, textures et autres ressources devront également être accompagnés de licences compatibles.
+
+Projet communautaire indépendant, non affilié à Home Assistant ou HACS.
