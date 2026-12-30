@@ -1,5 +1,13 @@
 # Journal des changements
 
+## 0.6-alpha — 2026-12-30
+
+- Correction du glisser-déposer sans aimant et de la sélection native du texte.
+- Import de plans cotés au format `raptor-plan-v1`, avec validation, exemple et consigne IA.
+- Correction des orientations et positions du mobilier de démonstration ; bouton Démo.
+- Prise en charge des murs et ouvertures explicites par l'éditeur et la carte HA.
+
+
 ## Non publié — Alpha de développement 0.5 (30 décembre 2026)
 
 - Crans de rotation persistants pendant la session, angle réglable ; curseur jour/nuit, portée de lumière, commandes locales individuelles.
