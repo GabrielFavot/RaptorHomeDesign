@@ -17,9 +17,9 @@ function entityFor(config,o){return config.bindings&&own(config.bindings,o.id)?c
 function domain(id){return id?.split('.')[0]||''}
 function available(s){return !!s&&!['unavailable','unknown'].includes(s.state)}
 function colorHex(a){if(Array.isArray(a)&&a.length===3&&a.every(Number.isFinite))return '#'+a.map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join('');return '#ffd49a'}
-function visualState(s){
+function visualState(s,id=s?.entity_id){
  const a=s?.attributes||{},ok=available(s),raw=a.current_position;
- return {on:ok&&s.state==='on',brightness:Number.isFinite(a.brightness)?clamp(a.brightness/255*100,0,100):100,color:colorHex(a.rgb_color),position:ok&&Number.isFinite(raw)?clamp(raw,0,100):ok&&s.state==='closed'?0:ok&&s.state==='open'?100:45};
+ return {on:ok&&(s.state==='on'||domain(id)==='media_player'&&['playing','paused','idle','buffering'].includes(s.state)),brightness:Number.isFinite(a.brightness)?clamp(a.brightness/255*100,0,100):100,color:colorHex(a.rgb_color),position:ok&&Number.isFinite(raw)?clamp(raw,0,100):ok&&s.state==='closed'?0:ok&&s.state==='open'?100:45};
 }
 function capability(s){const a=s?.attributes||{},m=Array.isArray(a.supported_color_modes)?a.supported_color_modes:[];return {brightness:m.some(x=>x!=='onoff'&&x!=='unknown'),color:m.some(x=>['rgb','rgbw','rgbww','hs','xy'].includes(x)),features:Number(a.supported_features)||0}}
 function actionFor(id,s,action,value){
@@ -68,12 +68,12 @@ class RaptorHomeCard extends HTMLElement{
  }
  _schedule(){if(this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=null;if(this.isConnected)this._draw()})}
  _draw(){
-  const p=this._config.project,states=Object.create(null),bound=p.objects.filter(o=>o.visible!==false&&entityFor(this._config,o));for(let o of bound)states[o.id]=visualState(this._hass?.connected===false?null:this._hass?.states?.[entityFor(this._config,o)]);
+  const p=this._config.project,states=Object.create(null),bound=p.objects.filter(o=>o.visible!==false&&entityFor(this._config,o));for(let o of bound)states[o.id]=visualState(this._hass?.connected===false?null:this._hass?.states?.[entityFor(this._config,o)],entityFor(this._config,o));
   this._stage.classList.toggle('night',this._view.night);this._summary.textContent=p.rooms.length+' pièce(s) · '+bound.length+' entité(s) associée(s)';
   let rendered=false;try{rendered=!!this._renderer?.draw(p,states,this._view)}catch{rendered=false}
   if(!rendered){this._fallbackDraw(p);this._status.textContent='Vue 2D de secours · WebGL indisponible.'}
   this._markers.replaceChildren();
-  for(let o of bound){let s=this._hass?.connected===false?null:this._hass?.states?.[entityFor(this._config,o)],pt=rendered?this._renderer.project(o):this._fallbackProject(o);if(!pt)continue;let d=domain(entityFor(this._config,o)),icon=({light:'✦',cover:'▤',climate:'♨',vacuum:'⦿',sensor:'ℹ',switch:'⏻',binary_sensor:'ℹ'})[d]||'•';let b=button(icon,()=>{this._selected=o.id;this._renderPanel();this._schedule()});b.className='marker'+(s?.state==='on'?' on':'')+(!available(s)?' bad':'')+(o.id===this._selected?' selected':'');b.title=o.name+' · '+stateLabel(this._hass,s);b.setAttribute('aria-label',b.title);b.style.left=pt.x+'px';b.style.top=pt.y+'px';this._markers.append(b)}
+  for(let o of bound){let s=this._hass?.connected===false?null:this._hass?.states?.[entityFor(this._config,o)],pt=rendered?this._renderer.project(o):this._fallbackProject(o);if(!pt)continue;let d=domain(entityFor(this._config,o)),icon=({light:'✦',cover:'▤',climate:'♨',vacuum:'⦿',sensor:'ℹ',switch:'⏻',binary_sensor:'ℹ'})[d]||'•';let b=button(icon,()=>{this._selected=o.id;this._renderPanel();this._schedule()});b.className='marker'+(visualState(s,entityFor(this._config,o)).on?' on':'')+(!available(s)?' bad':'')+(o.id===this._selected?' selected':'');b.title=o.name+' · '+stateLabel(this._hass,s);b.setAttribute('aria-label',b.title);b.style.left=pt.x+'px';b.style.top=pt.y+'px';this._markers.append(b)}
   if(this._showInfo)for(let a of p.annotations||[]){if(a.visible===false)continue;let room=p.rooms.find(r=>r.id===a.targetId),obj=p.objects.find(o=>o.id===a.targetId);if(!room&&!obj||obj?.visible===false)continue;let anchor=room?{x:room.x+room.w/2,z:room.z+room.d/2,h:0,elevation:.25,type:'rug'}:obj,pt=rendered?this._renderer.project(anchor):this._fallbackProject(anchor);if(!pt)continue;let x=pt.x+a.dx,y=pt.y+a.dy;if(a.leader){let line=el('div');line.className='leader';line.style.left=pt.x+'px';line.style.top=pt.y+'px';line.style.width=Math.hypot(a.dx,a.dy)+'px';line.style.transform='rotate('+Math.atan2(a.dy,a.dx)+'rad)';this._markers.append(line)}let card=el('div');card.className='readout';card.style.left=x+'px';card.style.top=y+'px';if(a.title)card.append(el('strong',a.title));for(let r of a.rows){let row=el('div');row.className='readout-row';let st=this._hass?.connected===false?null:this._hass?.states?.[r.entity];let value=r.entity?(available(st)?stateLabel(this._hass,st):stateLabel(this._hass,st)):'—';row.append(el('span',r.label),el('b',value));card.append(row)}this._markers.append(card)}
  }
  _fallbackDraw(p){
