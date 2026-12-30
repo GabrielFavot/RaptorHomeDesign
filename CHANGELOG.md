@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 0.10-alpha — 2026-12-30
+
+- 14 nouveaux modèles paramétriques et exemple 2 enrichi : 74 modèles au total.
+- Écrans allumés/éteints en simulation et selon les états compatibles Home Assistant ; éclairage des spots et guirlandes amélioré.
+- Meubles empilables, escalier quart tournant, grand bureau mural aux dimensions ajustables.
+- Tests automatisés DOM/WebGL/HA simulés réussis ; validation navigateur et HA réel encore nécessaire.
+
 ## 0.9-alpha — 2026-12-30
 
 - Collection créateur : 25 nouveaux modèles 3D paramétriques, 60 modèles au total.
