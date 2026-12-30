@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 0.8-alpha — 2026-12-30
+
+- Sélecteur de deux exemples intégrés, avec confirmation avant remplacement et annulation possible.
+- Appartement ouvert de démonstration : géométrie approximative, mobilier générique et aucune entité réelle.
+- Nouveau modèle d'escalier droit modifiable.
+
+
 ## 0.7-alpha — 2026-12-30
 
 - Aimant désactivé : déplacement et placement hors grille en 2D et 3D.
