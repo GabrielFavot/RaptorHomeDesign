@@ -1,5 +1,14 @@
 # Journal des changements
 
+## Non publié — Alpha de développement 0.3 (30 décembre 2026)
+
+- Première carte dashboard Home Assistant autonome, générée à partir du moteur de l'éditeur.
+- Import `.raptorhome` dans le configurateur graphique, recherche d'entités HA, associations par identifiant stable conservées à la réimportation.
+- Marqueurs tactiles, rotation/zoom, éclairage RGB et position de volets selon les états reçus ; vue 2D de secours.
+- Commandes autorisées explicitement, désactivées en aperçu, hors connexion ou si l'entité est indisponible. Confirmation de coupure des interrupteurs/prises et ventilateurs.
+- Démonstration HTML avec entités fictives, métadonnées HACS et documentation d'installation manuelle.
+- Tests automatisés sur DOM/WebGL/HA simulés passés. Installation réelle, interface navigateur et performances Pi non validées.
+
 ## Non publié — Alpha de développement 0.2 (30 décembre 2026)
 
 - 34 modèles, recherche et catégories ; nouveaux équipements RGB, WLED, volets, aspirateur, salle de bain, poutres.
