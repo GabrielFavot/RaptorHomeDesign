@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 0.12-alpha
+
+- Exemple V2.2, trois colonnes, dégagement côté canapé, raccord provisoire de l’escalier.
+- Mode Soirée réversible, coupe des murs épais, appuis et ombres corrigés.
+
 ## 0.11-alpha — 2026-12-30
 
 - Exemple 2 révisé sur le relevé V2, dimensions intérieures et mobilier cotés.
