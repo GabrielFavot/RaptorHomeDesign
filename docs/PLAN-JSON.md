@@ -18,3 +18,10 @@ Aucun programme externe n'est exécuté. Le format est uniquement du JSON. Dans 
 Les mesures manquantes, identifiants en double, dimensions hors limites, ouvertures débordant d'un segment ou se chevauchant sont refusés. Les murs obliques sont acceptés comme segments explicites ; les sols sont toujours des rectangles. Le format ne déduit pas lui-même les cotes d'une image : c'est l'IA extérieure qui prépare le JSON à partir des informations fournies. Vérifiez visuellement les dimensions et les ouvertures avant d'utiliser votre plan.
  
 Après import, enregistrer normalement en .raptorhome : la carte Home Assistant lit ce fichier exporté.
+
+## Épaisseur et fenêtres (alpha 0.7)
+
+- `wallThickness: {"exterior": 40, "interior": 12}` dans un plan en centimètres fixe les épaisseurs des murs automatiques. Les murs explicites conservent leur propre `thickness`. Dans le studio, sélectionner un mur permet de régler son épaisseur individuellement.
+- Pour chaque fenêtre, `sillHeight` (hauteur de l'appui), `windowHeight` (hauteur de l'ouverture), `sillOverhang` (débord de chaque côté), `sillThickness` (épaisseur de la tablette) et `sillColor` (#RRGGBB) sont facultatifs. Les mesures suivent les unités du plan.
+- En mode coupe, les murs avant peuvent être abaissés ou coupés en biais ; les murs arrière restent entiers. Une mansarde permanente reste inclinée même avec les murs entiers.
+- Dans les propriétés d'un meuble, choisir une fenêtre dans « Poser sur un rebord de fenêtre » règle sa position et son élévation. Ajuster ensuite ses dimensions/position si nécessaire ; pas de détection automatique de collision ou de suivi si la fenêtre est déplacée.
