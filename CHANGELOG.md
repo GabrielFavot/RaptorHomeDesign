@@ -1,5 +1,14 @@
 # Journal des changements
 
+## Non publié — Alpha de développement 0.5 (30 décembre 2026)
+
+- Crans de rotation persistants pendant la session, angle réglable ; curseur jour/nuit, portée de lumière, commandes locales individuelles.
+- Huit sols, couleurs des composants pour les modèles principaux, axes d'origine, déplacement horizontal des meubles en 3D.
+- Coupes de murs par élément, y compris biais dans deux sens ; objets désactivés en transparence.
+- Cartouches d'informations à plusieurs valeurs, titre et flèche facultatifs, placement par glissement, masquage général ou individuel. Groupes de pièces, meubles, lumières, appareils, capteurs, murs et ouvertures.
+- Carte HA : import des paramètres, valeurs des capteurs réels via les identifiants saisis, affichage désactivable et commandes exclues pour objets fantômes.
+- Tests de géométrie, validation et données passés avec DOM/WebGL/HA simulés. Rendu et gestes dans le navigateur à vérifier.
+
 ## Non publié — Alpha de développement 0.4 (30 décembre 2026)
 
 - Glisser-déposer du catalogue (desktop et geste tactile horizontal), poignées de redimensionnement et de rotation, boutons ±90° et flèches clavier.
