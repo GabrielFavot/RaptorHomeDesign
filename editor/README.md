@@ -1,4 +1,4 @@
-# Raptor Home Design — alpha 0.4
+# Raptor Home Design — alpha 0.5
 
 Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou Firefox sur un PC avec WebGL. Aucun serveur ni compte requis. L'éditeur fonctionne hors ligne.
 
@@ -10,6 +10,16 @@ Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou
 - Activer/désactiver l'aimant en haut : les coins des pièces et extrémités de murs proches s'alignent sur les axes existants. La grille se règle séparément (libre au centimètre, 5, 10, 25, 50 cm). Les murs obliques ne sont pas automatiquement projetés sur toute leur longueur.
 - Centrer réajuste la vue après une modification ; le plan ne se recentre plus lors des déplacements.
 - Pour remettre le navigateur à zéro, exporter le projet puis ouvrir en navigation privée ou supprimer le brouillon local `raptor-home-draft-v1`.
+
+## Nouveautés alpha 0.5
+
+- Rotation libre ou crans permanents activables (15°, 22,5°, 45°, 90°). Maj garde les crans temporaires.
+- Curseur jour/nuit en haut du plan, bouton par éclairage dans la liste et portée réglable de 0,3 à 12 m. Le rendu reste une simulation, sans ombres portées physiques.
+- Huit revêtements de sol, couleurs principales et couleurs de composants sur chaises, canapés/fauteuils, lits, tables/bureaux, plantes et meubles de cuisine.
+- Axes d'origine X/Z et Y vertical en 3D ; mode Déplacer 3D activable, déplacement sur le plan horizontal à hauteur constante.
+- Sélectionner un mur dans la liste ou le plan, choisir coupe automatique, entier, bas ou biais dans deux sens (un réglage par identifiant de mur). Le mode Murs entiers annule temporairement les coupes.
+- Le bouton + Cartouche d'informations ancre une ou plusieurs mesures à la pièce ou au meuble choisi, avec titre facultatif, valeur de démo, unité, identifiant HA, position glissable et flèche facultative. Le bouton Infos masque les cartouches, les commandes d'œil activent/désactivent chaque élément ; les meubles désactivés deviennent fantômes.
+- La carte Home Assistant reprend les options et récupère les valeurs des entités déclarées dans les cartouches. Pas de commandes pour les objets désactivés, et pas de valeurs fictives dans la carte réelle.
 
 ## Première maison
 - **Nouveau** : créer un plan vide (exportez d'abord le projet actuel).
