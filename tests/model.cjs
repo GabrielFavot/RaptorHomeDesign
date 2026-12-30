@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=fs.readFileSync(require('node:path').join(__dirname,'../editor/index.html'),'utf8').split('<script>')[1].split('</script>')[0];
 const elements=new Map(),noop=()=>{},ctx=new Proxy({}, {get:()=>noop});
-function element(){return {classList:{toggle:noop},style:{},dataset:{},append:noop,setAttribute:noop,replaceChildren:noop,addEventListener:noop,getBoundingClientRect:()=>({width:1000,height:800,left:0,top:0}),getContext:t=>t==='webgl'?gl:ctx,click:noop}}
+function element(){return {events:{},setPointerCapture:noop,classList:{toggle:noop},style:{},dataset:{},append:noop,setAttribute:noop,replaceChildren:noop,addEventListener(n,f){this.events[n]=f},getBoundingClientRect:()=>({width:1000,height:800,left:0,top:0}),getContext:t=>t==='webgl'?gl:ctx,click:noop}}
 let drawCount=0;const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,drawArrays:(a,b,c)=>{drawCount=c},bufferData:(target,v)=>assert(v.every(Number.isFinite))},{get:(t,k)=>t[k]??noop});
 const context={console,document:{getElementById:id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id)},querySelectorAll:()=>[],createElement:element,createTextNode:v=>v,addEventListener:noop},ResizeObserver:class{observe(){}},devicePixelRatio:1,crypto:require('node:crypto').webcrypto,setTimeout,clearTimeout,Math,confirm:()=>true};
 vm.createContext(context);vm.runInContext(src,context);vm.runInContext(`
@@ -39,4 +39,12 @@ let wall=walls()[0];model.wallOptions={[wall.id]:'slope'};chair.visible=false;mo
 model.annotations=[{id:'a-test',title:'Salon',targetId:model.rooms[0].id,dx:0,dy:0,leader:false,rows:[{label:'Température',entity:'sensor.test',value:'21',unit:'°C'}]}];
 if(!valid(model))throw Error('new metadata invalid');scene();if(!ghostVerts.length||!ghostVerts.every(Number.isFinite)||!verts.every(Number.isFinite))throw Error('ghost/slope invalid geometry');
 daylight=40;showAxes=true;showLabels=true;render();let point=worldScreen(model.rooms[0].x,model.rooms[0].z);if(!Number.isFinite(point.x))throw Error('projection invalid');
-`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
+const demo=fresh();if(demo.openings.length!==5||demo.objects.filter(o=>o.type==='chair')[0].rotation!==270||demo.objects.find(o=>o.type==='wardrobe').rotation!==90||demo.objects.find(o=>o.type==='bed').z!==5.12)throw Error('demo orientation invalid');
+let imported=decodePlan(PLAN_EXAMPLE);if(imported.rooms[0].w!==4.5||imported.openings.length!==2||imported.objects.length!==0)throw Error('AI import failed');
+let explicit=decodePlan({format:'raptor-plan-v1',units:'mm',rooms:[{id:'floor',name:'Sol',x:0,z:0,width:4000,depth:3000,autoWalls:false}],walls:[{id:'wall',from:[0,0],to:[4000,0],height:2500,thickness:150}],openings:[{id:'door',wall:'wall',offset:2000,width:900,kind:'door'}]});
+if(explicit.rooms[0].autoWalls!==false||explicit.walls[0].height!==2.5||explicit.openings[0].t!==.5)throw Error('manual wall import failed');
+let bad=copy(PLAN_EXAMPLE);bad.openings[0].offset=900;let rejected=false;try{decodePlan(bad)}catch{rejected=true}if(!rejected)throw Error('bad opening accepted');
+model=demo;selected=null;magnetEnabled=false;gridStep=0;planCamera=null;setMode('2d');let sofa=model.objects.find(o=>o.type==='sofa'),pos=worldScreen(sofa.x,sofa.z),initial=sofa.x,prevented=0;
+let e={button:0,pointerId:1,clientX:pos.x,clientY:pos.y,preventDefault:()=>prevented++};c2.events.pointerdown(e);c2.events.pointermove({...e,clientX:e.clientX+40});c2.events.pointerup(e);if(prevented<2||Math.abs(sofa.x-initial)<.2)throw Error('magnet off dragging or native selection fix failed');
+setMode('3d');
+`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
