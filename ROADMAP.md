@@ -1,6 +1,8 @@
 # Feuille de route — Raptor Home Design
 
-Les étapes sont des objectifs et non des dates promises. Chaque étape doit être testée avant de passer à la suivante. Le projet est actuellement en conception.
+Les étapes sont des objectifs et non des dates promises. Chaque étape doit être testée avant de passer à la suivante. Le projet dispose d'une alpha 0.2 de l'éditeur autonome. Les tests de modèle et de rendu EGL sont passés ; les validations complètes de l'interface et de Home Assistant restent à effectuer.
+
+**Alpha disponible :** [éditeur HTML](editor/index.html) · [guide d'essai](editor/README.md). 34 modèles, export/import, simulation de luminaires et volets, préparation facultative des identifiants d'entités. Le moteur actuel est JavaScript/WebGL autonome plutôt que TypeScript/Three.js. Les cases ci-dessous restent ouvertes jusqu'à validation navigateur complète.
 
 ## Étape 0 — Base du projet ✅
 
@@ -37,7 +39,7 @@ Les étapes sont des objectifs et non des dates promises. Chaque étape doit êt
 - [ ] Établir le format `.raptorhome` JSON versionné avec schéma de validation.
 - [ ] Enregistrer et rouvrir le projet en local, avec autosauvegarde et export explicite.
 - [ ] Tester les changements de version, la récupération après erreur et les références aux meubles.
-- [ ] Garder les données de connexion et les associations domotiques séparées du fichier portable.
+- [ ] Ne jamais inclure les données de connexion dans le fichier portable ; l'alpha accepte un identifiant d'entité facultatif par objet (l'intégration gérera séparément les liaisons réelles).
 
 **Validation :** exporter le plan, fermer l'éditeur, rouvrir le fichier et retrouver la géométrie, les meubles, les matériaux et les identifiants à l'identique.
 
