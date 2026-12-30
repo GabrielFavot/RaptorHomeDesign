@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 0.13-alpha
+
+- Meuble sous escalier compact avec trois façades superposées, motif de chatière et couleurs réglables. Dégagement sous la volée haute.
+- Contrôle du maillage et des vues de face et de biais.
+
 ## 0.12-alpha
 
 - Exemple V2.2, trois colonnes, dégagement côté canapé, raccord provisoire de l’escalier.
