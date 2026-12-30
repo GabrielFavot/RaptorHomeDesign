@@ -1,5 +1,13 @@
 # Journal des changements
 
+## 0.7-alpha — 2026-12-30
+
+- Aimant désactivé : déplacement et placement hors grille en 2D et 3D.
+- Dégagement de la porte de chambre dans la démo.
+- Coupes en biais suivant la caméra et mansardes permanentes.
+- Épaisseurs extérieures/intérieures, rebords de fenêtres et placement d'objets sur les appuis.
+
+
 ## 0.6-alpha — 2026-12-30
 
 - Correction du glisser-déposer sans aimant et de la sélection native du texte.
