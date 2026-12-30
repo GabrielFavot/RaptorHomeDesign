@@ -1,0 +1,14 @@
+{
+  "format": "raptor-plan-v1",
+  "units": "cm",
+  "name": "Exemple de plan coté",
+  "rooms": [
+    {"id": "salon", "name": "Salon", "x": 0, "z": 0, "width": 450, "depth": 400, "floor": "wood", "floorColor": "#d6b98f"},
+    {"id": "cuisine", "name": "Cuisine", "x": 450, "z": 0, "width": 350, "depth": 400, "floor": "tile", "floorColor": "#e0d9c8"}
+  ],
+  "walls": [],
+  "openings": [
+    {"id": "porte-salon", "room": "salon", "side": "east", "offset": 260, "width": 90, "kind": "door"},
+    {"id": "fenetre-cuisine", "room": "cuisine", "side": "north", "offset": 170, "width": 140, "kind": "window"}
+  ]
+}
