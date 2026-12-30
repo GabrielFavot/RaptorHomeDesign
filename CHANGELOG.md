@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 0.11-alpha — 2026-12-30
+
+- Exemple 2 révisé sur le relevé V2, dimensions intérieures et mobilier cotés.
+- Double quart tournant schématique et lave-vaisselle, 76 modèles.
+- 10 spots et carrelage 34,7 cm; placements indicatifs signalés.
+- Tests automatisés réussis, rendu réel navigateur à valider.
+
 ## 0.10-alpha — 2026-12-30
 
 - 14 nouveaux modèles paramétriques et exemple 2 enrichi : 74 modèles au total.
