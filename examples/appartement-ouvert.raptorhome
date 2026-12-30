@@ -244,7 +244,7 @@
     {
       "id": "example2-13",
       "wallId": "ext-s",
-      "t": 0.22297297297297294,
+      "t": 0.24864864864864863,
       "width": 0.9,
       "kind": "door"
     },
@@ -331,14 +331,14 @@
     },
     {
       "id": "example2-21",
-      "type": "creator_desk",
-      "name": "Bureau encastré bois et noir",
-      "x": 0.52,
-      "z": 1.84,
-      "w": 1.68,
-      "d": 0.65,
+      "type": "creator_wall",
+      "name": "Grand meuble mural avec niche bureau",
+      "x": 0.49,
+      "z": 3.2,
+      "w": 6.05,
+      "d": 0.6,
       "h": 2.37,
-      "color": "#b88d5a",
+      "color": "#b58956",
       "rotation": 270,
       "elevation": 0
     },
@@ -346,8 +346,8 @@
       "id": "example2-22",
       "type": "officechair",
       "name": "Fauteuil de bureau",
-      "x": 1.23,
-      "z": 1.84,
+      "x": 1.22,
+      "z": 3.2,
       "w": 0.7,
       "d": 0.7,
       "h": 1.15,
@@ -357,32 +357,6 @@
     },
     {
       "id": "example2-23",
-      "type": "oakwardrobe",
-      "name": "Colonne bois et noir",
-      "x": 0.48,
-      "z": 0.55,
-      "w": 0.68,
-      "d": 0.5,
-      "h": 2.37,
-      "color": "#b88d5a",
-      "rotation": 270,
-      "elevation": 0
-    },
-    {
-      "id": "example2-24",
-      "type": "keyboardstand",
-      "name": "Étagère de livres et clavier",
-      "x": 0.44,
-      "z": 3.12,
-      "w": 0.85,
-      "d": 0.34,
-      "h": 1.55,
-      "color": "#ac865b",
-      "rotation": 270,
-      "elevation": 0
-    },
-    {
-      "id": "example2-25",
       "type": "industrial_table",
       "name": "Table noire industrielle",
       "x": 2.55,
@@ -395,7 +369,7 @@
       "elevation": 0
     },
     {
-      "id": "example2-26",
+      "id": "example2-24",
       "type": "chair",
       "name": "Chaise",
       "x": 1.63,
@@ -408,7 +382,7 @@
       "elevation": 0
     },
     {
-      "id": "example2-27",
+      "id": "example2-25",
       "type": "chair",
       "name": "Chaise",
       "x": 3.47,
@@ -421,7 +395,7 @@
       "elevation": 0
     },
     {
-      "id": "example2-28",
+      "id": "example2-26",
       "type": "chair",
       "name": "Chaise",
       "x": 2.55,
@@ -434,7 +408,7 @@
       "elevation": 0
     },
     {
-      "id": "example2-29",
+      "id": "example2-27",
       "type": "chair",
       "name": "Chaise",
       "x": 2.55,
@@ -447,7 +421,7 @@
       "elevation": 0
     },
     {
-      "id": "example2-30",
+      "id": "example2-28",
       "type": "plant",
       "name": "Plante",
       "x": 5.35,
@@ -460,7 +434,7 @@
       "elevation": 0.96
     },
     {
-      "id": "example2-31",
+      "id": "example2-29",
       "type": "plant",
       "name": "Plante",
       "x": 7.17,
@@ -473,7 +447,7 @@
       "elevation": 0.96
     },
     {
-      "id": "example2-32",
+      "id": "example2-30",
       "type": "panelradiator",
       "name": "Radiateur noir à panneaux",
       "x": 7.1,
@@ -486,20 +460,20 @@
       "elevation": 0
     },
     {
-      "id": "example2-33",
-      "type": "piano",
-      "name": "Piano numérique",
-      "x": 3.65,
-      "z": 0.48,
-      "w": 1.35,
-      "d": 0.43,
-      "h": 0.85,
-      "color": "#343639",
+      "id": "example2-31",
+      "type": "music_console",
+      "name": "Meuble piano et platine vinyle",
+      "x": 3.68,
+      "z": 0.46,
+      "w": 1.8,
+      "d": 0.55,
+      "h": 0.88,
+      "color": "#b78d5a",
       "rotation": 0,
       "elevation": 0
     },
     {
-      "id": "example2-34",
+      "id": "example2-32",
       "type": "clockgear",
       "name": "Horloge industrielle",
       "x": 7.05,
@@ -512,7 +486,7 @@
       "elevation": 1.55
     },
     {
-      "id": "example2-35",
+      "id": "example2-33",
       "type": "beam",
       "name": "Poutre",
       "x": 3.7,
@@ -525,7 +499,7 @@
       "elevation": 2.14
     },
     {
-      "id": "example2-36",
+      "id": "example2-34",
       "type": "beam",
       "name": "Poteau",
       "x": 3.5,
@@ -538,33 +512,46 @@
       "elevation": 0
     },
     {
-      "id": "example2-37",
-      "type": "stairs",
-      "name": "Escalier droit",
-      "x": 0.87,
-      "z": 5.85,
-      "w": 1.12,
-      "d": 2.7,
+      "id": "example2-35",
+      "type": "quarterstairs",
+      "name": "Escalier quart tournant droite",
+      "x": 0.88,
+      "z": 6.99,
+      "w": 1.52,
+      "d": 1.4,
       "h": 2.37,
-      "color": "#8b755d",
-      "rotation": 180,
+      "color": "#34393b",
+      "rotation": 270,
       "elevation": 0
+    },
+    {
+      "id": "example2-36",
+      "type": "blackcabinet",
+      "name": "Support arcade",
+      "x": 1.06,
+      "z": 1.47,
+      "w": 0.47,
+      "d": 0.45,
+      "h": 0.75,
+      "color": "#343b3b",
+      "rotation": 270,
+      "elevation": 0
+    },
+    {
+      "id": "example2-37",
+      "type": "mini_arcade",
+      "name": "Mini borne arcade",
+      "x": 1.06,
+      "z": 1.47,
+      "w": 0.38,
+      "d": 0.4,
+      "h": 0.65,
+      "color": "#30363b",
+      "rotation": 270,
+      "elevation": 0.75
     },
     {
       "id": "example2-38",
-      "type": "wardrobe",
-      "name": "Armoire",
-      "x": 2.08,
-      "z": 4.6,
-      "w": 1,
-      "d": 0.44,
-      "h": 2,
-      "color": "#d4b895",
-      "rotation": 90,
-      "elevation": 0
-    },
-    {
-      "id": "example2-39",
       "type": "toilet",
       "name": "WC",
       "x": 2.9,
@@ -577,7 +564,7 @@
       "elevation": 0
     },
     {
-      "id": "example2-40",
+      "id": "example2-39",
       "type": "vanity",
       "name": "Meuble vasque",
       "x": 2.9,
@@ -590,20 +577,46 @@
       "elevation": 0
     },
     {
+      "id": "example2-40",
+      "type": "washer",
+      "name": "Lave-linge",
+      "x": 6.8,
+      "z": 4.4,
+      "w": 0.6,
+      "d": 0.64,
+      "h": 0.85,
+      "color": "#e6e4da",
+      "rotation": 0,
+      "elevation": 0
+    },
+    {
       "id": "example2-41",
-      "type": "stackwasher",
-      "name": "Lave-linge et sèche-linge",
+      "type": "dryer",
+      "name": "Sèche-linge individuel",
       "x": 6.8,
       "z": 4.4,
       "w": 0.6,
       "d": 0.66,
-      "h": 1.72,
-      "color": "#e1e2dd",
-      "rotation": 180,
-      "elevation": 0
+      "h": 0.85,
+      "color": "#e5e4de",
+      "rotation": 0,
+      "elevation": 0.85
     },
     {
       "id": "example2-42",
+      "type": "waterheater",
+      "name": "Chauffe-eau cylindrique",
+      "x": 7,
+      "z": 5.78,
+      "w": 0.53,
+      "d": 0.53,
+      "h": 1.05,
+      "color": "#e5e3db",
+      "rotation": 0,
+      "elevation": 1.18
+    },
+    {
+      "id": "example2-43",
       "type": "metalwallrack",
       "name": "Étagère murale bois et métal",
       "x": 5.38,
@@ -616,20 +629,33 @@
       "elevation": 1.37
     },
     {
-      "id": "example2-43",
-      "type": "stove",
-      "name": "Cuisinière",
+      "id": "example2-44",
+      "type": "blackcabinet",
+      "name": "Meuble bas noir et bois",
       "x": 4.12,
       "z": 7.3,
-      "w": 0.6,
-      "d": 0.6,
+      "w": 0.68,
+      "d": 0.61,
       "h": 0.9,
-      "color": "#4c5550",
+      "color": "#343b3b",
       "rotation": 180,
       "elevation": 0
     },
     {
-      "id": "example2-44",
+      "id": "example2-45",
+      "type": "cooktop",
+      "name": "Plaque de cuisson",
+      "x": 4.12,
+      "z": 7.3,
+      "w": 0.6,
+      "d": 0.53,
+      "h": 0.055,
+      "color": "#282e33",
+      "rotation": 180,
+      "elevation": 0.9
+    },
+    {
+      "id": "example2-46",
       "type": "cookhood",
       "name": "Hotte noire",
       "x": 4.12,
@@ -642,7 +668,7 @@
       "elevation": 1.48
     },
     {
-      "id": "example2-45",
+      "id": "example2-47",
       "type": "blackcabinet",
       "name": "Meuble bas noir et bois",
       "x": 4.95,
@@ -655,7 +681,7 @@
       "elevation": 0
     },
     {
-      "id": "example2-46",
+      "id": "example2-48",
       "type": "blacksink",
       "name": "Évier noir et bois",
       "x": 5.98,
@@ -668,7 +694,7 @@
       "elevation": 0
     },
     {
-      "id": "example2-47",
+      "id": "example2-49",
       "type": "ovencolumn",
       "name": "Colonne four et micro-ondes",
       "x": 6.86,
@@ -681,33 +707,72 @@
       "elevation": 0
     },
     {
-      "id": "example2-48",
-      "type": "fridge",
-      "name": "Réfrigérateur",
-      "x": 3.91,
-      "z": 4.38,
-      "w": 0.65,
-      "d": 0.65,
-      "h": 1.8,
-      "color": "#8a918b",
+      "id": "example2-50",
+      "type": "americanfridge",
+      "name": "Réfrigérateur américain",
+      "x": 3.99,
+      "z": 4.51,
+      "w": 0.91,
+      "d": 0.73,
+      "h": 1.83,
+      "color": "#555b59",
       "rotation": 270,
       "elevation": 0
     },
     {
-      "id": "example2-49",
-      "type": "counter",
-      "name": "Îlot cuisine",
-      "x": 3.98,
-      "z": 5.6,
-      "w": 0.9,
-      "d": 0.5,
-      "h": 0.9,
-      "color": "#b5aa92",
+      "id": "example2-51",
+      "type": "breakfastbar",
+      "name": "Bar mural bois et métal",
+      "x": 3.8,
+      "z": 5.68,
+      "w": 1.05,
+      "d": 0.43,
+      "h": 1.05,
+      "color": "#b78956",
       "rotation": 90,
       "elevation": 0
     },
     {
-      "id": "example2-50",
+      "id": "example2-52",
+      "type": "barstool",
+      "name": "Tabouret de bar",
+      "x": 4.36,
+      "z": 5.44,
+      "w": 0.38,
+      "d": 0.38,
+      "h": 0.76,
+      "color": "#b38858",
+      "rotation": 0,
+      "elevation": 0
+    },
+    {
+      "id": "example2-53",
+      "type": "barstool",
+      "name": "Tabouret de bar",
+      "x": 4.36,
+      "z": 5.95,
+      "w": 0.38,
+      "d": 0.38,
+      "h": 0.76,
+      "color": "#b38858",
+      "rotation": 0,
+      "elevation": 0
+    },
+    {
+      "id": "example2-54",
+      "type": "dashboard_screen",
+      "name": "Dashboard tactile mural",
+      "x": 3.59,
+      "z": 6.17,
+      "w": 0.34,
+      "d": 0.045,
+      "h": 0.2,
+      "color": "#252b30",
+      "rotation": 270,
+      "elevation": 1.46
+    },
+    {
+      "id": "example2-55",
       "type": "woodpendant",
       "name": "Suspension bois à trois ampoules",
       "x": 2.55,
@@ -720,7 +785,7 @@
       "elevation": 1.78
     },
     {
-      "id": "example2-51",
+      "id": "example2-56",
       "type": "cagelight",
       "name": "Suspension cage métallique",
       "x": 5.55,
@@ -733,20 +798,137 @@
       "elevation": 1.77
     },
     {
-      "id": "example2-52",
-      "type": "ceiling",
-      "name": "Luminaire",
-      "x": 5.8,
-      "z": 6,
-      "w": 0.45,
-      "d": 0.45,
-      "h": 0.22,
-      "color": "#f5db94",
+      "id": "example2-57",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 4.5,
+      "z": 4.98,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
       "rotation": 0,
-      "elevation": 2.33
+      "elevation": 2.315
     },
     {
-      "id": "example2-53",
+      "id": "example2-58",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 5,
+      "z": 6.04,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
+      "rotation": 0,
+      "elevation": 2.315
+    },
+    {
+      "id": "example2-59",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 5.55,
+      "z": 7.02,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
+      "rotation": 0,
+      "elevation": 2.315
+    },
+    {
+      "id": "example2-60",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 6.68,
+      "z": 7.02,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
+      "rotation": 0,
+      "elevation": 2.315
+    },
+    {
+      "id": "example2-61",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 6.9,
+      "z": 6.02,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
+      "rotation": 0,
+      "elevation": 2.315
+    },
+    {
+      "id": "example2-62",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 6.84,
+      "z": 5.66,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
+      "rotation": 0,
+      "elevation": 2.315
+    },
+    {
+      "id": "example2-63",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 1.68,
+      "z": 4.7,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
+      "rotation": 0,
+      "elevation": 2.315
+    },
+    {
+      "id": "example2-64",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 1.76,
+      "z": 5.65,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
+      "rotation": 0,
+      "elevation": 2.315
+    },
+    {
+      "id": "example2-65",
+      "type": "spot",
+      "name": "Spot encastré",
+      "x": 1.65,
+      "z": 6.7,
+      "w": 0.09,
+      "d": 0.09,
+      "h": 0.055,
+      "color": "#ffe9c9",
+      "rotation": 0,
+      "elevation": 2.315
+    },
+    {
+      "id": "example2-66",
+      "type": "garland",
+      "name": "Guirlande WLED",
+      "x": 3.7,
+      "z": 3.78,
+      "w": 7.25,
+      "d": 0.1,
+      "h": 0.14,
+      "color": "#ffc98b",
+      "rotation": 0,
+      "elevation": 2.14
+    },
+    {
+      "id": "example2-67",
       "type": "bracketlight",
       "name": "Applique bois et ampoule",
       "x": 4.5,
@@ -759,7 +941,7 @@
       "elevation": 1.62
     },
     {
-      "id": "example2-54",
+      "id": "example2-68",
       "type": "bracketlight",
       "name": "Applique bois et ampoule",
       "x": 6.53,
@@ -772,7 +954,7 @@
       "elevation": 1.62
     },
     {
-      "id": "example2-55",
+      "id": "example2-69",
       "type": "catbed",
       "name": "Panier mural pour chat",
       "x": 7.09,
@@ -785,7 +967,7 @@
       "elevation": 0.82
     },
     {
-      "id": "example2-56",
+      "id": "example2-70",
       "type": "catstep",
       "name": "Marche murale pour chat",
       "x": 7.1,
@@ -798,7 +980,7 @@
       "elevation": 0.56
     },
     {
-      "id": "example2-57",
+      "id": "example2-71",
       "type": "catstep",
       "name": "Marche murale pour chat",
       "x": 7.1,
@@ -811,7 +993,7 @@
       "elevation": 0.8600000000000001
     },
     {
-      "id": "example2-58",
+      "id": "example2-72",
       "type": "catstep",
       "name": "Marche murale pour chat",
       "x": 7.1,
@@ -824,7 +1006,7 @@
       "elevation": 1.1600000000000001
     },
     {
-      "id": "example2-59",
+      "id": "example2-73",
       "type": "catstep",
       "name": "Marche murale pour chat",
       "x": 7.1,
@@ -837,7 +1019,7 @@
       "elevation": 1.46
     },
     {
-      "id": "example2-60",
+      "id": "example2-74",
       "type": "catbridge",
       "name": "Pont suspendu pour chat",
       "x": 7.1,
@@ -850,7 +1032,7 @@
       "elevation": 1.73
     },
     {
-      "id": "example2-61",
+      "id": "example2-75",
       "type": "hexdecor",
       "name": "Décoration hexagonale bois",
       "x": 0.25,
