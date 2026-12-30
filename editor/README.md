@@ -61,3 +61,8 @@ Désactivez l'aimant pour manipuler librement les objets même avec une grille v
 ### Alpha 0.8 — Exemples intégrés
 
 Le bouton **Exemples** propose une maison classique ou un appartement ouvert simplifié, entièrement modifiables. L'appartement contient un séjour, un bureau, une cuisine, une buanderie, des WC, un escalier et du mobilier générique. Il ne contient aucune liaison domotique réelle. Le projet est aussi disponible sous forme de [fichier .raptorhome](../examples/appartement-ouvert.raptorhome).
+
+
+### Alpha 0.9 — Collection créateur
+
+25 nouveaux modèles inspirés du mobilier contemporain bois et métal : fauteuil papillon, bureau encastré, piano, cuisine noire, parcours muraux pour chats, suspensions, décoration et buanderie. Chaque modèle est une géométrie 3D originale et paramétrique. Le catalogue totalise 60 modèles. Le deuxième exemple, **L’appartement du créateur**, utilise cette collection et ne contient aucune liaison domotique réelle.
