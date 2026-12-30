@@ -1,4 +1,4 @@
-# Raptor Home Design — alpha 0.5
+# Raptor Home Design — alpha 0.6
 
 Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou Firefox sur un PC avec WebGL. Aucun serveur ni compte requis. L'éditeur fonctionne hors ligne.
 
@@ -11,7 +11,7 @@ Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou
 - Centrer réajuste la vue après une modification ; le plan ne se recentre plus lors des déplacements.
 - Pour remettre le navigateur à zéro, exporter le projet puis ouvrir en navigation privée ou supprimer le brouillon local `raptor-home-draft-v1`.
 
-## Nouveautés alpha 0.5
+## Nouveautés alpha 0.6
 
 - Rotation libre ou crans permanents activables (15°, 22,5°, 45°, 90°). Maj garde les crans temporaires.
 - Curseur jour/nuit en haut du plan, bouton par éclairage dans la liste et portée réglable de 0,3 à 12 m. Le rendu reste une simulation, sans ombres portées physiques.
@@ -46,3 +46,8 @@ Sélectionner un meuble, puis saisir un identifiant (ex. `light.salon`) ou colle
 Un étage, pièces rectangulaires, mobilier géométrique stylisé. Remappage heuristique des ouvertures proches lors d'un redimensionnement ; vérifier leur position après modification. Certains objets peuvent être sélectionnés plus facilement depuis la liste que directement dans la vue 3D. Pas de sauvegarde serveur ni d'intégration HACS. Ne pas partager un projet réel avec ses identifiants d'entités sans vérifier le contenu.
 
 `node tests/model.cjs` : tests du format, des maillages, du catalogue, des associations, des matériaux et de l'historique exécutés avec DOM/WebGL simulés. Le shader jour/nuit a été compilé et les maillages rendus hors navigateur via EGL/OpenGL ES ; images inspectées. `node tests/smoke.cjs` requiert Playwright et Chromium (le binaire manquait dans l'environnement de développement ; le test de l'interface reste à exécuter sur un navigateur réel).
+
+
+### Import de plans cotés (alpha 0.6)
+
+Dans l'éditeur, utilisez **Importer un plan JSON** pour coller un plan produit par une IA, vérifier les dimensions puis importer les sols, murs et ouvertures. Voir [le format et la consigne IA](../docs/PLAN-JSON.md) et [l'exemple JSON](../examples/plan-ia.json). Le bouton **Démo** recharge la maison de démonstration après confirmation ; exportez votre projet avant de la remplacer.
