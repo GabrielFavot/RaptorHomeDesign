@@ -4,13 +4,13 @@
 
 Raptor Home Design est un projet libre de création de plans 3D isométriques, dans un style miniature cosy. L'objectif : dessiner une maison, la meubler facilement, l'exporter, puis piloter la domotique directement depuis le plan.
 
-> **Statut : alpha de développement 0.9.** L'éditeur autonome 0.9 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
+> **Statut : alpha de développement 0.10.** L'éditeur autonome 0.10 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
 
 ## Essayer l'éditeur
 
 1. Ouvrez [editor/index.html](editor/index.html) sur GitHub puis téléchargez le fichier brut avec le bouton Download raw file.
 2. Ouvrez le fichier HTML sur votre ordinateur dans Chrome, Edge ou Firefox avec WebGL activé.
-3. Explorez la maison fictive, passez en plan 2D et construisez vos pièces avec 34 modèles, des poignées de redimensionnement et de rotation, une aimantation désactivable, des matériaux personnalisables et des cartouches d'informations domotiques. Testez les éclairages RGB et volets en simulation, préparez les identifiants d'entités puis exportez votre projet en `.raptorhome`.
+3. Explorez la maison fictive, passez en plan 2D et construisez vos pièces avec 74 modèles, des poignées de redimensionnement et de rotation, une aimantation désactivable, des matériaux personnalisables et des cartouches d'informations domotiques. Testez les éclairages RGB et volets en simulation, préparez les identifiants d'entités puis exportez votre projet en `.raptorhome`.
 
 [Aide de l'éditeur et limites de l'alpha](editor/README.md). Aucun serveur, compte, ni installation de Home Assistant nécessaire.
 
@@ -78,3 +78,8 @@ Le bouton **Exemples** propose une maison classique ou un appartement ouvert sim
 ### Alpha 0.9 — Collection créateur
 
 25 nouveaux modèles inspirés du mobilier contemporain bois et métal : fauteuil papillon, bureau encastré, piano, cuisine noire, parcours muraux pour chats, suspensions, décoration et buanderie. Chaque modèle est une géométrie 3D originale et paramétrique. Le catalogue totalise 60 modèles. Le deuxième exemple, **L’appartement du créateur**, utilise cette collection et ne contient aucune liaison domotique réelle.
+
+
+### Alpha 0.10 — Mobilier sur mesure et écrans
+
+74 modèles, dont escalier quart tournant dans les deux sens, meuble mural avec niche de bureau, meuble synthé/vinyle, bar, tabouret, écran mural, mini-borne arcade, réfrigérateur américain, plaque, chauffe-eau, sèche-linge, spot et moniteur. Les appareils peuvent être empilés par élévation ou placement sur support. Le mode Tester les appareils simule les écrans allumés/éteints ; la carte affiche aussi les états HA compatibles. L’exemple 2 demeure une maquette stylisée et approximative sans associations domotiques réelles.
