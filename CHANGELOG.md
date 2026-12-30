@@ -1,5 +1,14 @@
 # Journal des changements
 
+## 0.14-alpha
+
+- Export HA avec 1 ou 4 vues précalculées jour/nuit, calques de lumière/écran/volet, archive PNG locale ou fichier autonome.
+- Carte HA avec modes automatique, fixe et 3D, choix d'étage, associations groupées à valider.
+- Fenêtres et volets fantômes, volets rattachés aux fenêtres, murs toujours cachés/bas/entiers, revêtements par face.
+- 96 modèles originaux : meubles modulaires, entrée, chaise métal, PC gamer RGB, imprimante, miroir, lave-mains, plateformes pour chats.
+- Textures locales compressées et GIF animés dans la vue 3D, image fixe dans le mode léger.
+- Exemple public de l'appartement actualisé, sans identifiants domotiques ni photos privées.
+
 ## 0.13-alpha
 
 - Meuble sous escalier compact avec trois façades superposées, motif de chatière et couleurs réglables. Dégagement sous la volée haute.
