@@ -4,7 +4,7 @@
 
 Raptor Home Design est un projet libre de création de plans 3D isométriques, dans un style miniature cosy. L'objectif : dessiner une maison, la meubler facilement, l'exporter, puis piloter la domotique directement depuis le plan.
 
-> **Statut : alpha de développement 0.11.** L'éditeur autonome 0.11 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
+> **Statut : alpha de développement 0.12.** L'éditeur autonome 0.12 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
 
 ## Essayer l'éditeur
 
@@ -88,3 +88,10 @@ Le bouton **Exemples** propose une maison classique ou un appartement ouvert sim
 ### Alpha 0.11 — Relevé coté V2
 
 L’exemple 2 est révisé selon les dimensions mesurées : enveloppe intérieure, cloisons, poutre, mobilier et appareils. Nouveau double quart tournant schématique, lave-vaisselle, grand meuble à composition asymétrique et trame de carrelage de 34,7 cm. 76 modèles. Les implantations et mesures non confirmées restent indicatives ; aucun plan d’exécution, photographie ni association HA réelle n’est publié.
+
+
+### Alpha 0.12 — Appartement V2.2
+
+Dans **Exemples**, ouvrir **L’appartement du créateur**. **Soirée** simule un éclairage chaud et les écrans en local. **Rétablir** revient à l’état lumineux précédent. Aucun ordre domotique n’est envoyé par l’éditeur.
+
+Trois colonnes de 60 cm, meuble de 507 cm et dégagement de 66 cm à côté du canapé. L’escalier de 274 cm est représenté sur 271 cm pour absorber provisoirement les 3 cm d’écart. Le raccord de 12 cm près du mur porteur et les positions non mesurées restent à vérifier. La coupe automatique et les appuis tiennent compte de l’épaisseur des murs. Les tests de données et de carte sont simulés, le rendu a été inspecté sous OpenGL ES hors navigateur.
