@@ -1,43 +1,45 @@
-# 🏡 Raptor Home Design
+![Raptor Home Design — du plan 2D à la maquette 3D, puis à l’éclairage du soir](docs/media/demo.gif)
 
-**Construisez votre maison, meuble par meuble, et transformez-la en tableau de bord Home Assistant vivant.**
+# Raptor Home Design
 
-Raptor Home Design est un projet libre de création de plans 3D isométriques, dans un style miniature cosy. L'objectif : dessiner une maison, la meubler facilement, l'exporter, puis piloter la domotique directement depuis le plan.
+**Dessinez votre intérieur en 2D, explorez-le en 3D et préparez votre tableau de bord Home Assistant.**
 
-> **Statut : alpha de développement 0.15.** L'éditeur autonome 0.15 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
+Dans la maison de démonstration, déplacez le canapé, faites pivoter la maquette et passez en mode **Soirée**. Le lampadaire éclaire le salon. Tout se passe dans votre navigateur, sans compte ni serveur.
 
-## Essayer l'éditeur
+**[Télécharger l’éditeur](https://github.com/Inter-Raptor/RaptorHomeDesign/raw/refs/heads/main/editor/index.html) · [Télécharger la démo de la carte](https://github.com/Inter-Raptor/RaptorHomeDesign/raw/refs/heads/main/card/preview.html) · [Voir les nouveautés](CHANGELOG.md)**
 
-1. Ouvrez [editor/index.html](editor/index.html) sur GitHub puis téléchargez le fichier brut avec le bouton Download raw file.
-2. Ouvrez le fichier HTML sur votre ordinateur dans Chrome, Edge ou Firefox avec WebGL activé.
-3. Explorez la maison fictive, passez en plan 2D et construisez vos pièces avec 233 modèles, des poignées de redimensionnement et de rotation, une aimantation désactivable, des matériaux personnalisables et des cartouches d'informations domotiques. Testez les éclairages RGB et volets en simulation, préparez les identifiants d'entités puis exportez votre projet en `.raptorhome`.
+> **Alpha 0.15** · Les démonstrations simulent les appareils. La carte et l’installation via HACS restent à valider sur une installation réelle.
 
-[Aide de l'éditeur et limites de l'alpha](editor/README.md). Aucun serveur, compte, ni installation de Home Assistant nécessaire.
+## Votre première pièce
 
-## Essayer la carte interactive
+1. Ouvrez [le fichier HTML de l’éditeur](editor/index.html) téléchargé dans Chrome, Edge ou Firefox avec WebGL activé.
+2. Choisissez **Plan 2D**. Tracez une pièce ou modifiez la maison fournie. Placez les portes, les fenêtres et les meubles parmi **233 modèles**.
+3. Passez en **Maquette 3D**. Ajustez les dimensions et les matériaux, puis testez les éclairages et les volets.
+4. Cliquez sur **Exporter** pour enregistrer votre projet dans un fichier `.raptorhome`.
 
-Trois modes de rendu : 3D interactive, une vue fixe ou quatre angles précalculés. La vue fixe n'utilise pas WebGL. Les deux modes peuvent être configurés sur des tableaux de bord indépendants. Les commandes groupées, les contacts de portes, la présence, les caméras et les graphiques énergétiques complètent la carte.
+![L’éditeur avec son catalogue à gauche, la maison de démonstration au centre et les propriétés à droite](docs/media/studio.jpg)
 
-Téléchargez et ouvrez [la démonstration autonome](card/preview.html). Les appareils y sont fictifs : aucune commande n'est envoyée à une installation réelle. Pour une installation de test sur une copie de dashboard, consultez [le guide de la carte et HACS](card/README.md).
+[Guide de l’éditeur](editor/README.md) · [Importer un plan coté en JSON](docs/PLAN-JSON.md) · [Exemple de plan](examples/plan-ia.json)
 
-## Un parcours en trois étapes
+## Du plan au tableau de bord
 
-1. **Créer** : dans un éditeur autonome (navigateur/HTML puis application PC), construire les pièces aux dimensions souhaitées, ajouter portes, fenêtres, meubles et éclairages.
-2. **Exporter** : enregistrer la maison dans un fichier portable `.raptorhome`, sans compte ni code à écrire.
-3. **Connecter** : importer ce fichier dans le module expérimental Raptor Home Design pour Home Assistant, associer les objets aux entités et ajouter la carte interactive au Dashboard.
+L’idée est de toucher la lampe du salon sur le plan pour la commander. Ouvrez d’abord la [démo autonome](card/preview.html) pour essayer les commandes avec des appareils fictifs.
 
-## Les fonctionnalités prévues
+Pour tester la carte sur une copie de votre tableau de bord, importez le projet et associez les objets aux entités Home Assistant. Choisissez le rendu selon votre écran.
 
-| Éditeur de maison | Plan interactif |
+| Rendu | Usage |
 | --- | --- |
-| Murs, pièces, fenêtres, poutres, escaliers | Lumières et ombres dynamiques |
-| Catalogue de meubles et d'accessoires | RGB, variateurs et guirlandes WLED |
-| Déplacement, rotation, dimensions, couleurs | Volets animés selon leur position |
-| Vue 3D isométrique et vue de construction | États et commandes tactiles des appareils |
-| Plusieurs étages, sauvegardes et export | Mise à jour des états Home Assistant en temps réel |
-| Nouveaux packs de meubles au fil des versions | Import et mise à jour du plan sans tout recommencer |
+| 3D interactive | Faites pivoter la maison pour voir derrière un mur. |
+| Vue fixe | Gardez le même angle sur une tablette murale, sans WebGL. |
+| Quatre vues fixes | Changez de côté par quarts de tour avec des images précalculées. |
 
-L'interface privilégiera le glisser-déposer, les gros contrôles et les réglages visuels. Aucun YAML nécessaire pour créer une maison.
+Pour les vues fixes, utilisez **Exporter HA fixe** dans l’éditeur. Il prépare les fonds jour et nuit ainsi que les calques des appareils.
+
+**[Installer et configurer la carte](card/README.md)**
+
+## Participer à l’alpha
+
+Quel objet manque dans votre pièce ? [Proposez un modèle ou signalez un problème](https://github.com/Inter-Raptor/RaptorHomeDesign/issues). Pour un bug, précisez votre navigateur, le mode de rendu et les étapes pour le reproduire. Masquez vos identifiants domotiques et vos données personnelles sur les captures.
 
 ## Documentation
 
@@ -61,6 +63,8 @@ MIT — [voir la licence](LICENSE). Les modèles, textures et autres ressources 
 
 Projet communautaire indépendant, non affilié à Home Assistant ou HACS.
 
+<details>
+<summary>Notes des versions précédentes et détails des exemples</summary>
 
 ### Import de plans cotés (alpha 0.6)
 
@@ -106,6 +110,8 @@ Le double quart tournant intègre un rangement compact à trois façades, ouvert
 
 ### Alpha 0.15 — Trois rendus, étages et textures
 
-Depuis le studio, **Exporter HA fixe** crée les fonds jour/nuit et calques de lumière, écran ou volet pour une vue ou quatre angles successifs. Les PNG locaux sont calculés une seule fois : la carte en mode fixe n'utilise aucun WebGL. Le mode 3D libre est toujours disponible, ainsi que l'affichage des fenêtres fantômes et des murs personnalisés. Les étages se configurent séparément dans Home Assistant. Le catalogue contient 96 modèles originaux. Les photos/GIF importés sont redimensionnés et stockés dans le projet ; les GIF utilisent une image fixe en mode léger. L'exemple public ne contient pas d'identifiants domotiques réels.
+Depuis le studio, **Exporter HA fixe** crée les fonds jour/nuit et calques de lumière, écran ou volet pour une vue ou quatre angles successifs. Les PNG locaux sont calculés une seule fois : la carte en mode fixe n'utilise aucun WebGL. Le mode 3D libre est toujours disponible, ainsi que l'affichage des fenêtres fantômes et des murs personnalisés. Les étages se configurent séparément dans Home Assistant. Le catalogue contient 233 modèles originaux. Les photos/GIF importés sont redimensionnés et stockés dans le projet ; les GIF utilisent une image fixe en mode léger. L'exemple public ne contient pas d'identifiants domotiques réels.
 
 Tests du modèle, de la carte simulée, des calques et des étages réussis. Vérification navigateur et Home Assistant réel encore nécessaire. Voir [le guide d'installation et les modes](card/README.md).
+
+</details>
