@@ -21,6 +21,7 @@ vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'.
  if(entityFor(cleanConfig({project:p}),lamp)!==null)throw Error('suggestion auto-bound');
  if(cleanConfig({project:p}).controls)throw Error('controls enabled by default');
  if(visualState(s).color!=='#ff2d14')throw Error('RGB conversion failed');
+ if(!visualState({state:'playing'},'media_player.demo').on||visualState({state:'off'},'media_player.demo').on||visualState({state:'unavailable'},'media_player.demo').on||visualState({state:'playing'},'sensor.demo').on)throw Error('screen state mapping');
  if(visualState({state:'unavailable'}).on)throw Error('unavailable light enabled');
  if(actionFor('script.bad',s,'on')!==null)throw Error('script execution allowed');
  if(actionFor('light.test',{state:'unknown'},'on')!==null)throw Error('unknown state allowed');
