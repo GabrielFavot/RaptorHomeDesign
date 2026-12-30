@@ -1,5 +1,12 @@
 # Journal des changements
 
+## 0.9-alpha — 2026-12-30
+
+- Collection créateur : 25 nouveaux modèles 3D paramétriques, 60 modèles au total.
+- Exemple 2 renommé L’appartement du créateur et aménagé avec cette collection.
+- Couleurs séparées, luminaires simulables, modèles légers partagés avec la carte HA.
+
+
 ## 0.8-alpha — 2026-12-30
 
 - Sélecteur de deux exemples intégrés, avec confirmation avant remplacement et annulation possible.
