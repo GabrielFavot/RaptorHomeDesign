@@ -1,5 +1,13 @@
 # Journal des changements
 
+## 0.15-alpha
+
+- 233 modèles originaux : les 96 précédents conservés, 137 ajouts (mobilier, décoration, extérieur, appareils, atelier, animaux, personnages et éclairages).
+- Commandes flottantes groupées distinctes des luminaires : visibilité du modèle, marqueur et effet lumineux indépendants.
+- Présences conditionnelles, contacts et serrures, robot, caméras, météo, énergie et historique comparatif.
+- Calques fixes d'états, une ou quatre vues, carte versionnée indépendante pour cohabiter avec les anciennes.
+- Exemple public enrichi sans entités personnelles. Tests de maillage, import, carte, compositions et états ; installation réelle et performances à valider.
+
 ## 0.14-alpha
 
 - Export HA avec 1 ou 4 vues précalculées jour/nuit, calques de lumière/écran/volet, archive PNG locale ou fichier autonome.
