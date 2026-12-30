@@ -3,7 +3,7 @@ const src=fs.readFileSync(require('node:path').join(__dirname,'../editor/index.h
 const elements=new Map(),noop=()=>{},ctx=new Proxy({}, {get:()=>noop});
 function element(){return {events:{},setPointerCapture:noop,classList:{toggle:noop},style:{},dataset:{},append:noop,setAttribute:noop,replaceChildren:noop,addEventListener(n,f){this.events[n]=f},getBoundingClientRect:()=>({width:1000,height:800,left:0,top:0}),getContext:t=>t==='webgl'?gl:ctx,click:noop}}
 let drawCount=0;const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,drawArrays:(a,b,c)=>{drawCount=c},bufferData:(target,v)=>assert(v.every(Number.isFinite))},{get:(t,k)=>t[k]??noop});
-const context={console,document:{getElementById:id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id)},querySelectorAll:()=>[],createElement:element,createTextNode:v=>v,addEventListener:noop},ResizeObserver:class{observe(){}},devicePixelRatio:1,crypto:require('node:crypto').webcrypto,setTimeout,clearTimeout,Math,confirm:()=>true};
+const context={savedProject:JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../examples/appartement-ouvert.raptorhome'),'utf8')),console,document:{getElementById:id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id)},querySelectorAll:()=>[],createElement:element,createTextNode:v=>v,addEventListener:noop},ResizeObserver:class{observe(){}},devicePixelRatio:1,crypto:require('node:crypto').webcrypto,setTimeout,clearTimeout,Math,confirm:()=>true};
 vm.createContext(context);vm.runInContext(src,context);vm.runInContext(`
 if (!valid(model)) throw Error('demo schema invalid');
 if (model.rooms.length!==3||model.objects.length!==18) throw Error('demo counts');
@@ -59,14 +59,20 @@ if(!front.sloped||back.sloped||back.height!==outside.height||wallProfile(outside
 let win=model.openings.find(o=>o.kind==='window'),ww=walls().find(w=>w.id===win.wallId);win.sillOverhang=.24;win.sillHeight=.92;let g=windowGeometry(win,ww);if(Math.abs(g.depth-(ww.thickness+.48))>.001||g.y!==.92||!g.side)throw Error('sill geometry');
 const ip=copy(PLAN_EXAMPLE);ip.wallThickness={exterior:50,interior:12};ip.openings[1].sillOverhang=18;ip.openings[1].sillHeight=95;let dec=decodePlan(ip);if(dec.wallThickness.exterior!==.5||dec.openings[1].sillOverhang!==.18||dec.openings[1].sillHeight!==.95)throw Error('wall/sill JSON import');
 setMode('3d');scene();if(!verts.every(Number.isFinite))throw Error('sill geometry invalid');
+if(!valid(savedProject)||!valid(decodePlan(JSON.parse(JSON.stringify(savedProject)))))throw Error("saved example invalid");
 const apt=apartmentDemo();if(!valid(apt)||apt.rooms.length!==8||apt.openings.length!==8||apt.objects.some(o=>o.entity))throw Error('apartment demo schema/privacy');
 model=apt;for(const o of apt.openings){const w=walls().find(w=>w.id===o.wallId);if(!w)throw Error('apartment opening wall missing');const l=Math.hypot(w.x2-w.x1,w.z2-w.z1);if(o.t*l<o.width/2||o.t*l+o.width/2>l)throw Error('apartment opening outside wall')}
 if(apt.name!=='L’appartement du créateur'||!apt.objects.some(o=>o.type==='creator_wall')||!apt.objects.some(o=>o.type==='catbridge')||!apt.objects.some(o=>o.type==='cagelight'))throw Error('creator collection demo missing');
 if(!apt.objects.some(o=>o.type==='doublequarterstairs'))throw Error('stairs missing');
-const wallUnit=apt.objects.find(o=>o.type==='creator_wall');if(wallUnit.w!==4.47||wallUnit.h!==2.40)throw Error('V2 dimensions lost');
-const stair=apt.objects.find(o=>o.type==='doublequarterstairs');if(stair.w!==1.95||stair.d!==2.74||stair.h!==2.70)throw Error('stairs V2 dimensions');
+const wallUnit=apt.objects.find(o=>o.type==='creator_wall');if(wallUnit.w!==5.07||wallUnit.h!==2.40)throw Error('V2 dimensions lost');
+const stair=apt.objects.find(o=>o.type==='doublequarterstairs');if(stair.w!==1.95||stair.d!==2.71||stair.h!==2.70)throw Error('stairs V2 dimensions');
 const utility=apt.rooms.find(o=>o.name==='Buanderie'),wc=apt.rooms.find(o=>o.name==='WC');if(utility.w!==2.09||utility.d!==1.42||wc.w!==1.26||wc.d!==1.45)throw Error('room V2 dimensions');
 if(apt.objects.filter(o=>o.type==='spot').length!==10)throw Error('V2 spot count');
+const couch=apt.objects.find(o=>o.type==='cozy_sofa');
+if(Math.abs(7.4-couch.x-couch.w/2-.66)>1e-6||Math.abs(wallUnit.z-wallUnit.w/2)>1e-6||Math.abs(stair.z-stair.d/2-wallUnit.w)>1e-6)throw Error('V2.2 clearance or junction');
+for(const a of [-1,1,3,-3])if(apt.walls.filter(w=>w.id.startsWith('ext-')&&wallOccludes(w,a*Math.PI/4)).length!==2)throw Error('thick exterior wall visibility');
+for(const op of apt.openings.filter(o=>o.kind==='window'))if(!windowGeometry(op,apt.walls.find(w=>w.id===op.wallId)).side)throw Error('sill direction');
+setMode('3d');stateFor(apt.objects.find(o=>o.type==='bracketlight')).brightness=47;let initialState=JSON.stringify(simStates);toggleEvening();if(!evening||daylight!==12||!screenOn(apt.objects.find(o=>o.type==='walltv')))throw Error('evening preset');toggleEvening();if(JSON.stringify(simStates)!==initialState)throw Error('restore failed');
 const wash=apt.objects.find(o=>o.type==='washer'),dryer=apt.objects.find(o=>o.type==='dryer');if(wash.x!==dryer.x||wash.z!==dryer.z||dryer.elevation!==wash.h)throw Error('stacked appliances');
 const display=apt.objects.find(o=>o.type==='dashboard_screen');simStates={};verts=[];furniture(display);let off=JSON.stringify(verts);stateFor(display).on=true;verts=[];furniture(display);if(!screenOn(display)||JSON.stringify(verts)===off)throw Error('screen state does not change model');
 for(const a of [-Math.PI/4,Math.PI/4,3*Math.PI/4,5*Math.PI/4]){angle=a;scene();if(!verts.length||!verts.every(Number.isFinite))throw Error('apartment mesh invalid')}
