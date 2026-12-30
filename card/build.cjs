@@ -15,7 +15,7 @@ function createRenderer(c3,onChange=()=>{}){
 let model,simStates={},angle=-Math.PI/4,zoom=1,nightMode=false,daylight=100,viewBounds3=null,fullWalls=false,pan={x:0,y:0},frame3=null;
 ${cut('function walls()','for(let [x,z,kind]')}
 ${line('function bounds()')}
-function stateFor(o){return simStates[o.id]||(simStates[o.id]={on:false,brightness:85,color:'#ffd49a',position:100})}
+function stateFor(o){return simStates[o.id]||(simStates[o.id]={on:conditionObject(o),brightness:85,color:'#ffd49a',position:100})}
 function size(c){const r=c.getBoundingClientRect(),dpr=Math.min(globalThis.devicePixelRatio||1,1.5),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return{w,h,dpr}}
 ${engine}
 textureRequestRender=onChange;
