@@ -29,7 +29,7 @@ beginTransform(rh,{x:rh.x,z:rh.z});let anchor=toWorld(before,-before.w/2,-before
 if(Math.abs(item.w-(before.w+.55))>.26||Math.hypot(anchor.x-anchor2.x,anchor.z-anchor2.z)>.02)throw Error('resize anchor drift');
 gesture=null;render();if(JSON.stringify(planCamera)!==oldCamera)throw Error('camera shifted during resize');
 let rot=objectHandles(item,frame).find(h=>h.kind==='rotate');beginTransform(rot,rot);transformAt({x:item.x+1,z:item.z},{shiftKey:true});if(item.rotation!==90)throw Error('rotate handle failed '+item.rotation);gesture=null;
-magnetEnabled=true;frame={s:100,dpr:1};gridStep=.25;let snapped=magneticPoint({x:4.54,z:2.17});if(snapped.x!==4.5||!snapGuides.length)throw Error('wall magnet failed');magnetEnabled=false;gridStep=0;let free=magneticPoint({x:4.54,z:2.17});if(free.x!==4.54||snapGuides.length)throw Error('magnet off failed');
+magnetEnabled=true;frame={s:100,dpr:1};gridStep=.25;let snapped=magneticPoint({x:4.54,z:2.17});if(snapped.x!==4.5||!snapGuides.length)throw Error('wall magnet failed');magnetEnabled=false;gridStep=.25;let free=magneticPoint({x:4.54,z:2.17});if(free.x!==4.54||snapGuides.length)throw Error('magnet off failed');
 gridStep=.25;magnetEnabled=true;let count=model.objects.length;placeObject('plant',{x:1.13,z:1.34});if(model.objects.length!==count+1||model.objects.at(-1).x!==1.25)throw Error('catalog drop failed');history(undoStack,redoStack);if(model.objects.length!==count)throw Error('undo drop failed');
 setMode('3d');
 const chair=model.objects.find(o=>o.type==='chair');chair.parts={seat:'#ff0000',legs:'#0000ff',back:'#00ff00'};verts=[];furniture(chair);
@@ -44,7 +44,19 @@ let imported=decodePlan(PLAN_EXAMPLE);if(imported.rooms[0].w!==4.5||imported.ope
 let explicit=decodePlan({format:'raptor-plan-v1',units:'mm',rooms:[{id:'floor',name:'Sol',x:0,z:0,width:4000,depth:3000,autoWalls:false}],walls:[{id:'wall',from:[0,0],to:[4000,0],height:2500,thickness:150}],openings:[{id:'door',wall:'wall',offset:2000,width:900,kind:'door'}]});
 if(explicit.rooms[0].autoWalls!==false||explicit.walls[0].height!==2.5||explicit.openings[0].t!==.5)throw Error('manual wall import failed');
 let bad=copy(PLAN_EXAMPLE);bad.openings[0].offset=900;let rejected=false;try{decodePlan(bad)}catch{rejected=true}if(!rejected)throw Error('bad opening accepted');
-model=demo;selected=null;magnetEnabled=false;gridStep=0;planCamera=null;setMode('2d');let sofa=model.objects.find(o=>o.type==='sofa'),pos=worldScreen(sofa.x,sofa.z),initial=sofa.x,prevented=0;
-let e={button:0,pointerId:1,clientX:pos.x,clientY:pos.y,preventDefault:()=>prevented++};c2.events.pointerdown(e);c2.events.pointermove({...e,clientX:e.clientX+40});c2.events.pointerup(e);if(prevented<2||Math.abs(sofa.x-initial)<.2)throw Error('magnet off dragging or native selection fix failed');
-setMode('3d');
-`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
+model=demo;selected=null;magnetEnabled=false;gridStep=.25;planCamera=null;setMode('2d');let sofa=model.objects.find(o=>o.type==='sofa'),pos=worldScreen(sofa.x,sofa.z),initial=sofa.x,prevented=0;
+let e={button:0,pointerId:1,clientX:pos.x,clientY:pos.y,preventDefault:()=>prevented++};c2.events.pointerdown(e);c2.events.pointermove({...e,clientX:e.clientX+40});c2.events.pointerup(e);if(prevented<2||Math.abs(sofa.x-initial)<.2||Math.abs(sofa.x-(initial+40*frame.dpr/frame.s))>.011)throw Error('magnet off dragging or native selection fix failed');
+// The grid must remain visible and active as a setting, but not constrain the object.
+if(snap(1.13)!==1.13)throw Error('grid still snapping with magnet off');
+placeObject('plant',{x:1.13,z:1.34});if(model.objects.at(-1).x!==1.13||model.objects.at(-1).z!==1.34)throw Error('free placement failed');
+let tv=model.objects.find(o=>o.type==='tv'),door=model.openings.find(o=>o.wallId==='x:4:0:4.5'),doorX=door.t*4.5;
+if(Math.abs(tv.x-doorX)<(tv.w+door.width)/2)throw Error('TV blocks bedroom door');
+let outside=walls().find(w=>w.id==='x:0:0:4.5'),inside=walls().find(w=>w.id==='x:4:0:4.5');
+if(outside.thickness!==.3||inside.thickness!==.15)throw Error('wall thickness classification');
+model.wallThicknessOverrides={[outside.id]:.55};outside=walls().find(w=>w.id===outside.id);if(outside.thickness!==.55||!valid(model))throw Error('wall thickness override');
+let front=wallProfile(outside,Math.PI,false,'slope'),back=wallProfile(outside,0,false,'slope');
+if(!front.sloped||back.sloped||back.height!==outside.height||wallProfile(outside,Math.PI,true,'slope').sloped||!wallProfile(outside,0,true,'roofSlope').sloped)throw Error('camera dependent cut / permanent mansard');
+let win=model.openings.find(o=>o.kind==='window'),ww=walls().find(w=>w.id===win.wallId);win.sillOverhang=.24;win.sillHeight=.92;let g=windowGeometry(win,ww);if(Math.abs(g.depth-(ww.thickness+.48))>.001||g.y!==.92||!g.side)throw Error('sill geometry');
+const ip=copy(PLAN_EXAMPLE);ip.wallThickness={exterior:50,interior:12};ip.openings[1].sillOverhang=18;ip.openings[1].sillHeight=95;let dec=decodePlan(ip);if(dec.wallThickness.exterior!==.5||dec.openings[1].sillOverhang!==.18||dec.openings[1].sillHeight!==.95)throw Error('wall/sill JSON import');
+setMode('3d');scene();if(!verts.every(Number.isFinite))throw Error('sill geometry invalid');
+`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag with grid active, clear demo door, wall thickness, camera-dependent cut, permanent slope, sills, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
