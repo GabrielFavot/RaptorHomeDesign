@@ -1,4 +1,4 @@
-# Carte Home Assistant — alpha 0.14
+# Carte Home Assistant — alpha 0.15
 
 **Bêta de développement : à valider sur une copie de votre dashboard.** Aucune installation automatique. Commencez par la [démonstration HTML](preview.html) (téléchargez le fichier brut puis ouvrez-le dans Chrome/Edge).
 
@@ -32,7 +32,7 @@ Ne pas remplacer ni supprimer une carte existante avant validation ; une sauvega
 
 ## Fonctions
 
-- Rotation, zoom, vue jour/nuit, éclairages reproduisant l'état, la luminosité et la couleur RGB si l'entité les fournit ; jusque huit sources actives. Volets reproduisant la position reçue. Les modèles précédents restent utilisables.
+- Rotation, zoom, vue jour/nuit, éclairages reproduisant l'état, la luminosité et la couleur RGB si l'entité les fournit ; jusqu’à 28 sources selon le GPU. Volets reproduisant la position reçue. Les modèles précédents restent utilisables.
 - Commandes directes des éclairages, prises/interrupteurs, ventilateurs, input_boolean et volets compatibles. Confirmation avant coupure des prises/interrupteurs, ventilateurs et input_boolean. Pour les autres appareils, ouverture de la fenêtre native de détails si les commandes sont autorisées.
 - Entités introuvables, inconnues ou indisponibles : commandes désactivées. Aucun service appelé automatiquement, en aperçu de configuration, en lecture seule ou si la connexion est signalée perdue.
 - Vue 2D de secours pour les appareils sans WebGL (simplifiée, sans ombres dynamiques).
@@ -69,3 +69,8 @@ Dans l'éditeur de la carte, cliquer sur **Ajouter un étage**, le nommer et imp
 ### Images personnelles
 
 Les objets Tableau mural et écrans peuvent recevoir PNG, JPEG, WebP ou GIF depuis le studio. Les images sont redimensionnées à 384 px au maximum ; les GIF sont décodés et ramenés à 192 px, jusqu'à 40 images et environ 8 secondes de lecture avec une cadence limitée. Si le décodeur d'animation n'est pas disponible, seule une image est conservée. Les données restent dans le fichier de projet. Ne distribuez pas de photos privées ou de contenus dont vous ne détenez pas les droits.
+
+
+## Alpha 0.15
+
+Type indépendant `custom:raptor-home-design-v15`. Les commandes flottantes peuvent piloter plusieurs éclairages sans rendre les luminaires visibles. Contacts, présences, caméra via détails natifs, verrouillage en lecture seule et graphique énergétique comparatif. Le mode fixe utilise également des calques de changement d'état. Les images du dossier `www` peuvent être accessibles via `/local` sans authentification : ne pas y copier de projet privé ou d'image sensible. Préférer les PNG intégrés dans la configuration du dashboard si la taille le permet. Tests supplémentaires : `node tests/advanced.cjs`.
