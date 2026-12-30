@@ -12,6 +12,12 @@ L'éditeur n'a pas besoin de connaître les mots de passe, adresses, réseaux ou
 
 Le dépôt central sera le point d'entrée de l'éditeur et des spécifications. Si l'éditeur et l'intégration ont des cycles de publication différents, l'intégration HACS disposera d'un dépôt dédié pour éviter de confondre les versions distribuées par HACS.
 
+## État de l'alpha 0.2
+
+L'éditeur initial est un HTML autonome JavaScript, Canvas 2D et WebGL natif sans dépendances. Les modèles sont des maillages générés localement. Le schéma 1 actuel utilise `rooms`, `walls`, `openings`, `objects` au premier niveau (un étage), et les objets acceptent `elevation` et `entity` facultatifs. Les pièces peuvent définir `wallColor` et `floorMaterial`. Le modèle conceptuel multi-étages ci-dessous reste une cible future, pas un format accepté par l'alpha.
+
+La simulation est locale et indépendante des états HA : elle ne doit pas être confondue avec un état réel. Aucun jeton ni adresse HA n'est stocké. L'identifiant `entity` facultatif est une proposition de liaison, à vérifier lors d'un futur import.
+
 ## Choix techniques envisagés
 
 - TypeScript et Three.js : un vrai modèle 3D réutilisable des deux côtés.
@@ -51,7 +57,7 @@ Exemple conceptuel, non encore accepté par un logiciel :
 }
 ```
 
-Le schéma définit uniquement le modèle. Les liaisons aux entités HA sont stockées séparément après import. Les imports seront validés, limités en taille et ne permettront pas d'exécuter de scripts arbitraires. Les chemins de fichiers externes et ressources non approuvées seront contrôlés.
+Le schéma définit uniquement le modèle. Les liaisons réelles aux entités HA seront stockées séparément après import. L'alpha accepte déjà un identifiant proposé facultatif par objet, sans identifiant de connexion ni secret. Les imports seront validés, limités en taille et ne permettront pas d'exécuter de scripts arbitraires. Les chemins de fichiers externes et ressources non approuvées seront contrôlés.
 
 ## Modèle de comportement
 
