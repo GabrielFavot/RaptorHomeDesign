@@ -11,7 +11,7 @@ function safeProject(input){
 function cleanConfig(c){
  const project=safeProject(c.project||fresh(false));
  const bindings=Object.fromEntries(project.objects.flatMap(o=>{const v=c.bindings&&own(c.bindings,o.id)?c.bindings[o.id]:null;return typeof v==='string'&&ENTITY_RE.test(v)?[[o.id,v]]:[]}));
- return{type:'custom:raptor-home-design',project,bindings,title:typeof c.title==='string'?c.title.slice(0,100):project.name,controls:c.controls===true,night:c.night===true,angle:Number.isFinite(c.angle)?c.angle:-Math.PI/4,height:Number.isFinite(c.height)?clamp(c.height,260,850):460};
+ return{type:'custom:raptor-home-design',project,bindings,title:typeof c.title==='string'?c.title.slice(0,100):project.name,controls:c.controls===true,night:c.night===true,angle:Number.isFinite(c.angle)?c.angle:(project.objects.some(o=>o.type==='creator_wall')?3*Math.PI/4:-Math.PI/4),height:Number.isFinite(c.height)?clamp(c.height,260,850):460};
 }
 function entityFor(config,o){return config.bindings&&own(config.bindings,o.id)?config.bindings[o.id]:null}
 function domain(id){return id?.split('.')[0]||''}
