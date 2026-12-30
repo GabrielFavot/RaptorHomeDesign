@@ -15,7 +15,7 @@ if(model.objects.length!==18)throw Error('undo failed');history(redoStack,undoSt
 if(model.objects.length!==19)throw Error('redo failed');
 if(!valid(JSON.parse(JSON.stringify(model))))throw Error('serialization failed');
 let invalid=copy(model);invalid.objects[0].w=-1;if(valid(invalid))throw Error('invalid size accepted');
-if(catalog.length!==34)throw Error('catalog count '+catalog.length);
+if(catalog.length!==35)throw Error('catalog count '+catalog.length);
 if(parseEntities('light.salon invalid cover.volet light.salon').join(',')!=='cover.volet,light.salon')throw Error('entity list parsing');
 if(parseEntities('[{"entity_id":"light.test"},{"entity_id":"bad"}]').length!==1)throw Error('entity JSON parsing');
 let bound=copy(model);bound.objects[0].entity='light.salon';if(!valid(bound))throw Error('entity binding invalid');bound.objects[0].entity='<script>';if(valid(bound))throw Error('invalid entity accepted');
@@ -59,4 +59,11 @@ if(!front.sloped||back.sloped||back.height!==outside.height||wallProfile(outside
 let win=model.openings.find(o=>o.kind==='window'),ww=walls().find(w=>w.id===win.wallId);win.sillOverhang=.24;win.sillHeight=.92;let g=windowGeometry(win,ww);if(Math.abs(g.depth-(ww.thickness+.48))>.001||g.y!==.92||!g.side)throw Error('sill geometry');
 const ip=copy(PLAN_EXAMPLE);ip.wallThickness={exterior:50,interior:12};ip.openings[1].sillOverhang=18;ip.openings[1].sillHeight=95;let dec=decodePlan(ip);if(dec.wallThickness.exterior!==.5||dec.openings[1].sillOverhang!==.18||dec.openings[1].sillHeight!==.95)throw Error('wall/sill JSON import');
 setMode('3d');scene();if(!verts.every(Number.isFinite))throw Error('sill geometry invalid');
-`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag with grid active, clear demo door, wall thickness, camera-dependent cut, permanent slope, sills, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
+const apt=apartmentDemo();if(!valid(apt)||apt.rooms.length!==7||apt.openings.length!==8||apt.objects.some(o=>o.entity))throw Error('apartment demo schema/privacy');
+model=apt;for(const o of apt.openings){const w=walls().find(w=>w.id===o.wallId);if(!w)throw Error('apartment opening wall missing');const l=Math.hypot(w.x2-w.x1,w.z2-w.z1);if(o.t*l<o.width/2||o.t*l+o.width/2>l)throw Error('apartment opening outside wall')}
+if(!apt.objects.some(o=>o.type==='stairs'))throw Error('stairs missing');
+for(const a of [-Math.PI/4,Math.PI/4,3*Math.PI/4,5*Math.PI/4]){angle=a;scene();if(!verts.length||!verts.every(Number.isFinite))throw Error('apartment mesh invalid')}
+replacePlan(fresh());if(model.rooms.length!==3)throw Error('classic demo lost');
+replacePlan(apt);if(model.name!==apt.name)throw Error('apartment load failed');
+history(undoStack,redoStack);if(model.rooms.length!==3)throw Error('demo undo failed');
+`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 35 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, AI JSON import, demo orientations, magnet-off pointer drag with grid active, clear demo door, wall thickness, camera-dependent cut, permanent slope, sills, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
