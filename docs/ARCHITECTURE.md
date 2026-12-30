@@ -18,6 +18,10 @@ L'éditeur initial est un HTML autonome JavaScript, Canvas 2D et WebGL natif san
 
 La simulation est locale et indépendante des états HA : elle ne doit pas être confondue avec un état réel. Aucun jeton ni adresse HA n'est stocké. L'identifiant `entity` facultatif est une proposition de liaison, à vérifier lors d'un futur import.
 
+## Alpha 0.3 : carte Home Assistant
+
+La carte est un composant JavaScript frontend, généré par `card/build.cjs` depuis le moteur de l'éditeur et `card/runtime.js`. Le projet validé et les liaisons explicites par ID d'objet sont enregistrés dans la configuration de la carte. Pas de service backend, de stockage de jeton ou de requête à un serveur externe. Les états viennent de l'objet `hass` fourni par Home Assistant. Les commandes sont limitées à des services prédéfinis et nécessitent une action utilisateur explicite et l'activation des contrôles. Les permissions natives HA s'appliquent. Le mode de démonstration autonome injecte uniquement des états fictifs.
+
 ## Choix techniques envisagés
 
 - TypeScript et Three.js : un vrai modèle 3D réutilisable des deux côtés.
