@@ -32,4 +32,11 @@ let rot=objectHandles(item,frame).find(h=>h.kind==='rotate');beginTransform(rot,
 magnetEnabled=true;frame={s:100,dpr:1};gridStep=.25;let snapped=magneticPoint({x:4.54,z:2.17});if(snapped.x!==4.5||!snapGuides.length)throw Error('wall magnet failed');magnetEnabled=false;gridStep=0;let free=magneticPoint({x:4.54,z:2.17});if(free.x!==4.54||snapGuides.length)throw Error('magnet off failed');
 gridStep=.25;magnetEnabled=true;let count=model.objects.length;placeObject('plant',{x:1.13,z:1.34});if(model.objects.length!==count+1||model.objects.at(-1).x!==1.25)throw Error('catalog drop failed');history(undoStack,redoStack);if(model.objects.length!==count)throw Error('undo drop failed');
 setMode('3d');
-`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
+const chair=model.objects.find(o=>o.type==='chair');chair.parts={seat:'#ff0000',legs:'#0000ff',back:'#00ff00'};verts=[];furniture(chair);
+if(!partNames(chair).some(([k])=>k==='legs'))throw Error('part controls missing');
+let colors=new Set();for(let i=6;i<verts.length;i+=9)colors.add(verts.slice(i,i+3).join(','));if(!colors.has('1,0,0')||!colors.has('0,0,1')||!colors.has('0,1,0'))throw Error('component colors absent');
+let wall=walls()[0];model.wallOptions={[wall.id]:'slope'};chair.visible=false;model.rooms[0].floorMaterial='checker';lamp.lightRange=4.5;
+model.annotations=[{id:'a-test',title:'Salon',targetId:model.rooms[0].id,dx:0,dy:0,leader:false,rows:[{label:'Température',entity:'sensor.test',value:'21',unit:'°C'}]}];
+if(!valid(model))throw Error('new metadata invalid');scene();if(!ghostVerts.length||!ghostVerts.every(Number.isFinite)||!verts.every(Number.isFinite))throw Error('ghost/slope invalid geometry');
+daylight=40;showAxes=true;showLabels=true;render();let point=worldScreen(model.rooms[0].x,model.rooms[0].z);if(!Number.isFinite(point.x))throw Error('projection invalid');
+`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, component colors, ghost mesh, sloped walls, annotations, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
