@@ -1,4 +1,4 @@
-# Raptor Home Design — alpha 0.6
+# Raptor Home Design — alpha 0.10
 
 Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou Firefox sur un PC avec WebGL. Aucun serveur ni compte requis. L'éditeur fonctionne hors ligne.
 
@@ -25,7 +25,7 @@ Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou
 - **Nouveau** : créer un plan vide (exportez d'abord le projet actuel).
 - **Pièce** : glisser sur le plan 2D (max. 30 m par côté).
 - **Mur** : cliquer sur deux extrémités. **Porte / Fenêtre** : cliquer près du mur.
-- **Catalogue** : 34 modèles originaux simplifiés, filtrables par nom. Cliquer sur un modèle, puis dans le plan.
+- **Catalogue** : 74 modèles originaux simplifiés, filtrables par nom. Cliquer sur un modèle, puis dans le plan.
 - **Propriétés** : nom, dimensions, couleur, position, rotation, élévation ; dupliquer/supprimer le mobilier. Les pièces peuvent avoir sol parquet, carrelage ou uni et leur propre couleur de mur.
 - **3D** : glisser horizontalement pour tourner, molette pour zoomer, cliquer sur un objet pour le sélectionner. Murs intérieurs en coupe par défaut ; bouton Murs pour afficher les murs entiers.
 - **Exporter / Ouvrir** : fichier .raptorhome (JSON, schéma 1, mètres) ; brouillon local si le navigateur autorise localStorage. Garder un export, car le stockage local des fichiers HTML dépend du navigateur.
@@ -66,3 +66,8 @@ Le bouton **Exemples** propose une maison classique ou un appartement ouvert sim
 ### Alpha 0.9 — Collection créateur
 
 25 nouveaux modèles inspirés du mobilier contemporain bois et métal : fauteuil papillon, bureau encastré, piano, cuisine noire, parcours muraux pour chats, suspensions, décoration et buanderie. Chaque modèle est une géométrie 3D originale et paramétrique. Le catalogue totalise 60 modèles. Le deuxième exemple, **L’appartement du créateur**, utilise cette collection et ne contient aucune liaison domotique réelle.
+
+
+### Alpha 0.10 — Mobilier sur mesure et écrans
+
+74 modèles, dont escalier quart tournant dans les deux sens, meuble mural avec niche de bureau, meuble synthé/vinyle, bar, tabouret, écran mural, mini-borne arcade, réfrigérateur américain, plaque, chauffe-eau, sèche-linge, spot et moniteur. Les appareils peuvent être empilés par élévation ou placement sur support. Le mode Tester les appareils simule les écrans allumés/éteints ; la carte affiche aussi les états HA compatibles. L’exemple 2 demeure une maquette stylisée et approximative sans associations domotiques réelles.
