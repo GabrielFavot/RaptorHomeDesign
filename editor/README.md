@@ -1,4 +1,4 @@
-# Raptor Home Design — alpha 0.12
+# Raptor Home Design — alpha 0.15
 
 Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou Firefox sur un PC avec WebGL. Aucun serveur ni compte requis. L'éditeur fonctionne hors ligne.
 
@@ -83,3 +83,8 @@ L’exemple 2 est révisé selon les dimensions mesurées : enveloppe intérieur
 Dans **Exemples**, ouvrir **L’appartement du créateur**. **Soirée** simule un éclairage chaud et les écrans en local. **Rétablir** revient à l’état lumineux précédent. Aucun ordre domotique n’est envoyé par l’éditeur.
 
 Trois colonnes de 60 cm, meuble de 507 cm et dégagement de 66 cm à côté du canapé. L’escalier de 274 cm est représenté sur 271 cm pour absorber provisoirement les 3 cm d’écart. Le raccord de 12 cm près du mur porteur et les positions non mesurées restent à vérifier. La coupe automatique et les appuis tiennent compte de l’épaisseur des murs. Les tests de données et de carte sont simulés, le rendu a été inspecté sous OpenGL ES hors navigateur.
+
+
+## Alpha 0.15
+
+233 modèles originaux, anciens modèles conservés. Corps du luminaire, effet et marqueur indépendants ; bouton flottant associé à plusieurs entités, spots invisibles possibles. Contacts, présence conditionnelle, station du robot, caméras, verrouillage en lecture seule et graphique énergie comparatif dans HA. Les modèles sont des interprétations miniatures originales, pas des fichiers CAO de fabricants.
