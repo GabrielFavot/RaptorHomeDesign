@@ -1,6 +1,15 @@
-# Raptor Home Design — alpha 0.2
+# Raptor Home Design — alpha 0.4
 
 Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou Firefox sur un PC avec WebGL. Aucun serveur ni compte requis. L'éditeur fonctionne hors ligne.
+
+## Nouveaux gestes d'édition (alpha 0.4)
+
+- Glisser-déposer un meuble depuis le catalogue sur la vue 2D (un clic puis un clic sur le plan reste possible).
+- Sélectionner un meuble, le déplacer en le glissant, puis tirer l'un des quatre carrés pour changer sa largeur et sa profondeur. Maj conserve les proportions. Tirer le rond vert pour le faire pivoter ; Maj applique un pas de 15°. Les boutons ±90° et les flèches du clavier donnent un réglage rapide.
+- Les pièces ont également des poignées de redimensionnement, les murs manuels des extrémités déplaçables. Un panneau de dimensions numériques reste disponible.
+- Activer/désactiver l'aimant en haut : les coins des pièces et extrémités de murs proches s'alignent sur les axes existants. La grille se règle séparément (libre au centimètre, 5, 10, 25, 50 cm). Les murs obliques ne sont pas automatiquement projetés sur toute leur longueur.
+- Centrer réajuste la vue après une modification ; le plan ne se recentre plus lors des déplacements.
+- Pour remettre le navigateur à zéro, exporter le projet puis ouvrir en navigation privée ou supprimer le brouillon local `raptor-home-draft-v1`.
 
 ## Première maison
 - **Nouveau** : créer un plan vide (exportez d'abord le projet actuel).
