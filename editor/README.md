@@ -51,3 +51,8 @@ Un étage, pièces rectangulaires, mobilier géométrique stylisé. Remappage he
 ### Import de plans cotés (alpha 0.6)
 
 Dans l'éditeur, utilisez **Importer un plan JSON** pour coller un plan produit par une IA, vérifier les dimensions puis importer les sols, murs et ouvertures. Voir [le format et la consigne IA](../docs/PLAN-JSON.md) et [l'exemple JSON](../examples/plan-ia.json). Le bouton **Démo** recharge la maison de démonstration après confirmation ; exportez votre projet avant de la remplacer.
+
+
+### Alpha 0.7
+
+Désactivez l'aimant pour manipuler librement les objets même avec une grille visible. Les propriétés du projet distinguent les murs extérieurs et intérieurs ; chaque mur automatique peut être ajusté. Les fenêtres disposent d'appuis réglables et les objets d'une option de placement sur un rebord. Les coupes obliques suivent la caméra ; les modes mansarde restent permanents.
