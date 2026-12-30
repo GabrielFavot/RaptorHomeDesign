@@ -22,5 +22,14 @@ let bound=copy(model);bound.objects[0].entity='light.salon';if(!valid(bound))thr
 let r=model.rooms[0];r.wallColor='#aabbcc';r.floorMaterial='tile';if(!valid(model))throw Error('room materials invalid');
 let lamp=model.objects.find(o=>o.type==='lamp');stateFor(lamp).on=true;stateFor(lamp).brightness=65;stateFor(lamp).color='#ff8844';nightMode=true;
 for(let a of catalog){verts=[];furniture(obj(a[0],0,0));if(!verts.length||!verts.every(Number.isFinite))throw Error('bad furniture '+a[0])}
-setMode('2d'); setMode('3d');
-`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, undo/redo, validation, serialization (mocked DOM/WebGL)');
+setMode('2d');
+const oldCamera=JSON.stringify(planCamera),item=model.objects.find(o=>o.type==='sofa');
+selected=item.id;let before=copy(item),rh=objectHandles(item,frame).find(h=>h.kind==='resize'&&h.sx===1&&h.sz===1);
+beginTransform(rh,{x:rh.x,z:rh.z});let anchor=toWorld(before,-before.w/2,-before.d/2);transformAt({x:rh.x+.5,z:rh.z+.25},{shiftKey:false});let anchor2=toWorld(item,-item.w/2,-item.d/2);
+if(Math.abs(item.w-(before.w+.55))>.26||Math.hypot(anchor.x-anchor2.x,anchor.z-anchor2.z)>.02)throw Error('resize anchor drift');
+gesture=null;render();if(JSON.stringify(planCamera)!==oldCamera)throw Error('camera shifted during resize');
+let rot=objectHandles(item,frame).find(h=>h.kind==='rotate');beginTransform(rot,rot);transformAt({x:item.x+1,z:item.z},{shiftKey:true});if(item.rotation!==90)throw Error('rotate handle failed '+item.rotation);gesture=null;
+magnetEnabled=true;frame={s:100,dpr:1};gridStep=.25;let snapped=magneticPoint({x:4.54,z:2.17});if(snapped.x!==4.5||!snapGuides.length)throw Error('wall magnet failed');magnetEnabled=false;gridStep=0;let free=magneticPoint({x:4.54,z:2.17});if(free.x!==4.54||snapGuides.length)throw Error('magnet off failed');
+gridStep=.25;magnetEnabled=true;let count=model.objects.length;placeObject('plant',{x:1.13,z:1.34});if(model.objects.length!==count+1||model.objects.at(-1).x!==1.25)throw Error('catalog drop failed');history(undoStack,redoStack);if(model.objects.length!==count)throw Error('undo drop failed');
+setMode('3d');
+`,context);assert(drawCount>0);console.log('PASS: demo, derived wall geometry, opening references, mesh data, all 34 models, entity lists and bindings, materials, simulation state, magnetic snapping, resize anchor, rotation, stable camera, catalog placement, undo/redo, validation, serialization (mocked DOM/WebGL)');
