@@ -1,5 +1,13 @@
 # Journal des changements
 
+## Non publié — Alpha de développement 0.4 (30 décembre 2026)
+
+- Glisser-déposer du catalogue (desktop et geste tactile horizontal), poignées de redimensionnement et de rotation, boutons ±90° et flèches clavier.
+- Redimensionnement visuel des pièces et modification des extrémités des murs indépendants.
+- Aimantation des axes de murs et pièces, activable/désactivable, grille indépendante au centimètre/5/10/25/50 cm et lignes guides.
+- Caméra 2D stable pendant les manipulations ; import/export du schéma 1 inchangé.
+- Tests automatisés des transformations, de l'aimantation et du placement passés avec DOM simulé ; tests de gestes sur navigateur réel encore nécessaires.
+
 ## Non publié — Alpha de développement 0.3 (30 décembre 2026)
 
 - Première carte dashboard Home Assistant autonome, générée à partir du moteur de l'éditeur.
