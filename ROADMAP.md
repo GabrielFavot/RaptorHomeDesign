@@ -9,7 +9,7 @@ Les étapes sont des objectifs et non des dates promises. Chaque étape doit êt
 - [x] Direction artistique : maquette 3D isométrique cosy, originale, avec formes douces et éclairage dynamique.
 - [x] Premiers tickets de développement.
 
-## Étape 1 — Prototype de construction (V0.1) · [#1](../issues/1)
+## Étape 1 — Prototype de construction (V0.1) · [#1](https://github.com/Inter-Raptor/RaptorHomeDesign/issues/1)
 
 **Priorité immédiate : une première maison construite de A à Z.**
 
@@ -22,7 +22,7 @@ Les étapes sont des objectifs et non des dates promises. Chaque étape doit êt
 
 **Validation :** créer une maison fictive de trois pièces, déplacer une ouverture et vérifier que la 2D et la 3D restent synchronisées, sans écrire de code.
 
-## Étape 2 — Catalogue et identité visuelle (V0.1) · [#2](../issues/2)
+## Étape 2 — Catalogue et identité visuelle (V0.1) · [#2](https://github.com/Inter-Raptor/RaptorHomeDesign/issues/2)
 
 - [ ] Définir les matériaux, proportions, palette de couleurs et ombres du rendu miniature cosy.
 - [ ] Créer les premiers meubles originaux : canapé, table, chaises, meuble TV, cuisine, lit, radiateur, plantes et lampes.
@@ -32,7 +32,7 @@ Les étapes sont des objectifs et non des dates promises. Chaque étape doit êt
 
 **Validation :** meubler entièrement les trois pièces du prototype et obtenir un rendu cohérent sur PC et écran tactile.
 
-## Étape 3 — Fichiers et sauvegarde (V0.1) · [#3](../issues/3)
+## Étape 3 — Fichiers et sauvegarde (V0.1) · [#3](https://github.com/Inter-Raptor/RaptorHomeDesign/issues/3)
 
 - [ ] Établir le format `.raptorhome` JSON versionné avec schéma de validation.
 - [ ] Enregistrer et rouvrir le projet en local, avec autosauvegarde et export explicite.
@@ -41,7 +41,7 @@ Les étapes sont des objectifs et non des dates promises. Chaque étape doit êt
 
 **Validation :** exporter le plan, fermer l'éditeur, rouvrir le fichier et retrouver la géométrie, les meubles, les matériaux et les identifiants à l'identique.
 
-## Étape 4 — Maison vivante, sans Home Assistant (V0.2) · [#4](../issues/4)
+## Étape 4 — Maison vivante, sans Home Assistant (V0.2) · [#4](https://github.com/Inter-Raptor/RaptorHomeDesign/issues/4)
 
 - [ ] Créer un mode démonstration autonome : basculer une lampe, varier sa luminosité et changer sa couleur.
 - [ ] Rendre les sources lumineuses et les ombres visibles dans la pièce ; gérer plusieurs lampes sans surcharger le rendu.
@@ -51,7 +51,7 @@ Les étapes sont des objectifs et non des dates promises. Chaque étape doit êt
 
 **Validation :** contrôler des éclairages et volets fictifs, avec un résultat visuel immédiat, sans connexion ni action réelle.
 
-## Étape 5 — Importateur et association visuelle HA (V0.3) · [#5](../issues/5)
+## Étape 5 — Importateur et association visuelle HA (V0.3) · [#5](https://github.com/Inter-Raptor/RaptorHomeDesign/issues/5)
 
 - [ ] Développer une intégration Home Assistant indépendante de l'éditeur, avec import local et aperçu.
 - [ ] Afficher les objets interactifs non associés et un sélecteur d'entités filtré par type, nom, domaine, pièce ou appareil.
@@ -75,7 +75,7 @@ Les étapes sont des objectifs et non des dates promises. Chaque étape doit êt
 
 **Validation :** le plan réel reste utilisable au quotidien, sans remplacer le Dashboard existant tant que son propriétaire n'a pas validé la copie de test.
 
-## Étape 7 — Distribution, mises à jour et catalogue évolutif (V0.4) · [#6](../issues/6)
+## Étape 7 — Distribution, mises à jour et catalogue évolutif (V0.4) · [#6](https://github.com/Inter-Raptor/RaptorHomeDesign/issues/6)
 
 - [ ] Publier l'éditeur web/PWA hors ligne et une version Windows autonome ou portable après tests.
 - [ ] Publier l'intégration HACS dans un dépôt dédié si nécessaire pour séparer les versions.
