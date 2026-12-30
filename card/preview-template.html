@@ -3,12 +3,14 @@
 </style></head><body><header><h1>Raptor Home Design · carte alpha 0.3</h1><p>Démonstration hors ligne : les appareils sont fictifs. Aucune connexion à Home Assistant.</p></header><main><section><raptor-home-design id="card"></raptor-home-design><div class="log" id="log" role="status">Aucune commande réelle.</div></section><section class="card"><h2>Configurer le plan</h2><p>Importez un plan exporté depuis l’éditeur et associez les objets aux entités fictives.</p><raptor-home-design-editor id="editor"></raptor-home-design-editor></section></main>
 <script>/* CARD_BUNDLE */
 const project=fresh();project.openings=[{id:'demo-door',wallId:'z:4.5:0:4',kind:'door',t:.65,width:.9},{id:'demo-window',wallId:'x:0:4.5:8',kind:'window',t:.48,width:1.45},{id:'demo-door-room',wallId:'x:4:0:4.5',kind:'door',t:.55,width:.9}];const lamp=project.objects.find(o=>o.type==='lamp'),shutter=obj('shutter',6.2,.16),strip=obj('strip',2.2,.2),radiator=project.objects.find(o=>o.type==='radiator');project.objects.push(shutter,strip);
+project.annotations=[{id:'room-info',title:'Salon',targetId:project.rooms[0].id,dx:0,dy:-12,leader:false,rows:[{label:'Température',entity:'sensor.demo_temperature',value:'19.4',unit:'°C'}]},{id:'plant-info',title:'Plante',targetId:project.objects.find(o=>o.type==='plant').id,dx:-70,dy:-65,leader:true,rows:[{label:'Humidité',entity:'sensor.demo_humidity',value:'20',unit:'%'}]}];
 const entities={
  'light.demo_salon':{state:'on',attributes:{friendly_name:'Lampe salon (démo)',brightness:180,rgb_color:[255,190,115],supported_color_modes:['rgb']}},
  'light.demo_rgb':{state:'off',attributes:{friendly_name:'Ruban RGB (démo)',brightness:170,rgb_color:[117,190,255],supported_color_modes:['rgb']}},
  'cover.demo_volet':{state:'open',attributes:{friendly_name:'Volet cuisine (démo)',current_position:80,supported_features:15}},
  'climate.demo_radiateur':{state:'heat',attributes:{friendly_name:'Radiateur (démo)',temperature:20,current_temperature:19}},
  'switch.demo_bureau':{state:'on',attributes:{friendly_name:'Prise bureau (démo)'}},
+ 'sensor.demo_humidity':{state:'20',attributes:{friendly_name:'Humidité plante (démo)',unit_of_measurement:'%'}},
  'sensor.demo_temperature':{state:'19.4',attributes:{friendly_name:'Température (démo)',unit_of_measurement:'°C'}}
 };
 const card=document.getElementById('card'),editor=document.getElementById('editor');
