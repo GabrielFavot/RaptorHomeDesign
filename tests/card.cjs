@@ -15,8 +15,9 @@ vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'.
 (async()=>{
  const p=fresh(),lamp=p.objects.find(o=>o.type==='lamp');lamp.entity='light.private_test';
  const s={state:'on',attributes:{brightness:128,rgb_color:[255,45,20],supported_color_modes:['rgb']}};
+ p.annotations=[{id:'a',title:'Temperature',targetId:p.rooms[0].id,dx:0,dy:0,leader:false,rows:[{label:'Temperature',entity:'sensor.test',value:'22',unit:'°C'}]}];lamp.parts={shade:'#ff0000'};lamp.lightRange=4.2;
  const cfg=cleanConfig({project:p,bindings:{[lamp.id]:'light.test',junk:'switch.bad'},controls:true});
- if(Object.keys(cfg.bindings).length!==1)throw Error('invalid binding retained');
+ if(cfg.project.annotations.length!==1||cfg.project.objects.find(o=>o.id===lamp.id).lightRange!==4.2)throw Error('new data stripped');if(Object.keys(cfg.bindings).length!==1)throw Error('invalid binding retained');
  if(entityFor(cleanConfig({project:p}),lamp)!==null)throw Error('suggestion auto-bound');
  if(cleanConfig({project:p}).controls)throw Error('controls enabled by default');
  if(visualState(s).color!=='#ff2d14')throw Error('RGB conversion failed');
