@@ -1,8 +1,8 @@
 # Feuille de route — Raptor Home Design
 
-Les étapes sont des objectifs et non des dates promises. Chaque étape doit être testée avant de passer à la suivante. Le projet dispose d'une alpha 0.2 de l'éditeur autonome. Les tests de modèle et de rendu EGL sont passés ; les validations complètes de l'interface et de Home Assistant restent à effectuer.
+Les étapes sont des objectifs et non des dates promises. Chaque étape doit être testée avant de passer à la suivante. Le projet dispose de l'alpha 0.2 de l'éditeur autonome et de l'alpha 0.3 de la carte Home Assistant (démonstration hors ligne et installation à valider). Les tests de modèle et de rendu EGL sont passés ; les validations complètes de l'interface et de Home Assistant restent à effectuer.
 
-**Alpha disponible :** [éditeur HTML](editor/index.html) · [guide d'essai](editor/README.md). 34 modèles, export/import, simulation de luminaires et volets, préparation facultative des identifiants d'entités. Le moteur actuel est JavaScript/WebGL autonome plutôt que TypeScript/Three.js. Les cases ci-dessous restent ouvertes jusqu'à validation navigateur complète.
+**Alpha disponible :** [éditeur HTML](editor/index.html) · [guide d'essai](editor/README.md). 34 modèles, export/import, simulation de luminaires et volets, préparation facultative des identifiants d'entités. Le moteur actuel est JavaScript/WebGL autonome plutôt que TypeScript/Three.js. Les cases ci-dessous restent ouvertes jusqu'à validation navigateur complète. La [carte expérimentale](card/README.md) implémente la première partie de l'étape 5 : import, association visuelle et commandes conditionnelles. [Démonstration fictive](card/preview.html).
 
 ## Étape 0 — Base du projet ✅
 
