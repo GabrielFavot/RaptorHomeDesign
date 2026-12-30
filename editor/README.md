@@ -56,3 +56,8 @@ Dans l'éditeur, utilisez **Importer un plan JSON** pour coller un plan produit 
 ### Alpha 0.7
 
 Désactivez l'aimant pour manipuler librement les objets même avec une grille visible. Les propriétés du projet distinguent les murs extérieurs et intérieurs ; chaque mur automatique peut être ajusté. Les fenêtres disposent d'appuis réglables et les objets d'une option de placement sur un rebord. Les coupes obliques suivent la caméra ; les modes mansarde restent permanents.
+
+
+### Alpha 0.8 — Exemples intégrés
+
+Le bouton **Exemples** propose une maison classique ou un appartement ouvert simplifié, entièrement modifiables. L'appartement contient un séjour, un bureau, une cuisine, une buanderie, des WC, un escalier et du mobilier générique. Il ne contient aucune liaison domotique réelle. Le projet est aussi disponible sous forme de [fichier .raptorhome](../examples/appartement-ouvert.raptorhome).
