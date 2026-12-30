@@ -4,13 +4,13 @@
 
 Raptor Home Design est un projet libre de création de plans 3D isométriques, dans un style miniature cosy. L'objectif : dessiner une maison, la meubler facilement, l'exporter, puis piloter la domotique directement depuis le plan.
 
-> **Statut : alpha de développement 0.13.** L'éditeur autonome 0.13 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
+> **Statut : alpha de développement 0.14.** L'éditeur autonome 0.14 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
 
 ## Essayer l'éditeur
 
 1. Ouvrez [editor/index.html](editor/index.html) sur GitHub puis téléchargez le fichier brut avec le bouton Download raw file.
 2. Ouvrez le fichier HTML sur votre ordinateur dans Chrome, Edge ou Firefox avec WebGL activé.
-3. Explorez la maison fictive, passez en plan 2D et construisez vos pièces avec 76 modèles, des poignées de redimensionnement et de rotation, une aimantation désactivable, des matériaux personnalisables et des cartouches d'informations domotiques. Testez les éclairages RGB et volets en simulation, préparez les identifiants d'entités puis exportez votre projet en `.raptorhome`.
+3. Explorez la maison fictive, passez en plan 2D et construisez vos pièces avec 96 modèles, des poignées de redimensionnement et de rotation, une aimantation désactivable, des matériaux personnalisables et des cartouches d'informations domotiques. Testez les éclairages RGB et volets en simulation, préparez les identifiants d'entités puis exportez votre projet en `.raptorhome`.
 
 [Aide de l'éditeur et limites de l'alpha](editor/README.md). Aucun serveur, compte, ni installation de Home Assistant nécessaire.
 
@@ -100,3 +100,10 @@ Trois colonnes de 60 cm, meuble de 507 cm et dégagement de 66 cm à côté du c
 ### Alpha 0.13 — Sous-escalier
 
 Le double quart tournant intègre un rangement compact à trois façades, ouvert côté bureau. La finition et les poignées sont personnalisables. La découpe décorative est simulée et les proportions des tiroirs sont indicatives.
+
+
+### Alpha 0.14 — Trois rendus, étages et textures
+
+Depuis le studio, **Exporter HA fixe** crée les fonds jour/nuit et calques de lumière, écran ou volet pour une vue ou quatre angles successifs. Les PNG locaux sont calculés une seule fois : la carte en mode fixe n'utilise aucun WebGL. Le mode 3D libre est toujours disponible, ainsi que l'affichage des fenêtres fantômes et des murs personnalisés. Les étages se configurent séparément dans Home Assistant. Le catalogue contient 96 modèles originaux. Les photos/GIF importés sont redimensionnés et stockés dans le projet ; les GIF utilisent une image fixe en mode léger. L'exemple public ne contient pas d'identifiants domotiques réels.
+
+Tests du modèle, de la carte simulée, des calques et des étages réussis. Vérification navigateur et Home Assistant réel encore nécessaire. Voir [le guide d'installation et les modes](card/README.md).
