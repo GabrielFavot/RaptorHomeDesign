@@ -4,7 +4,7 @@
 
 Raptor Home Design est un projet libre de création de plans 3D isométriques, dans un style miniature cosy. L'objectif : dessiner une maison, la meubler facilement, l'exporter, puis piloter la domotique directement depuis le plan.
 
-> **Statut : alpha de développement 0.6.** L'éditeur autonome 0.6 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
+> **Statut : alpha de développement 0.7.** L'éditeur autonome 0.7 et une première carte Home Assistant avec importateur et association visuelle sont disponibles. La carte et HACS restent à valider sur une installation réelle.
 
 ## Essayer l'éditeur
 
@@ -63,3 +63,8 @@ Projet communautaire indépendant, non affilié à Home Assistant ou HACS.
 ### Import de plans cotés (alpha 0.6)
 
 Dans l'éditeur, utilisez **Importer un plan JSON** pour coller un plan produit par une IA, vérifier les dimensions puis importer les sols, murs et ouvertures. Voir [le format et la consigne IA](docs/PLAN-JSON.md) et [l'exemple JSON](examples/plan-ia.json). Le bouton **Démo** recharge la maison de démonstration après confirmation ; exportez votre projet avant de la remplacer.
+
+
+### Alpha 0.7
+
+Désactivez l'aimant pour manipuler librement les objets même avec une grille visible. Les propriétés du projet distinguent les murs extérieurs et intérieurs ; chaque mur automatique peut être ajusté. Les fenêtres disposent d'appuis réglables et les objets d'une option de placement sur un rebord. Les coupes obliques suivent la caméra ; les modes mansarde restent permanents.
