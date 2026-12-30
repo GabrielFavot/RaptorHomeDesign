@@ -1,4 +1,4 @@
-# Raptor Home Design — alpha 0.10
+# Raptor Home Design — alpha 0.11
 
 Téléchargez `index.html` (Download raw file) et ouvrez-le dans Chrome, Edge ou Firefox sur un PC avec WebGL. Aucun serveur ni compte requis. L'éditeur fonctionne hors ligne.
 
@@ -71,3 +71,8 @@ Le bouton **Exemples** propose une maison classique ou un appartement ouvert sim
 ### Alpha 0.10 — Mobilier sur mesure et écrans
 
 74 modèles, dont escalier quart tournant dans les deux sens, meuble mural avec niche de bureau, meuble synthé/vinyle, bar, tabouret, écran mural, mini-borne arcade, réfrigérateur américain, plaque, chauffe-eau, sèche-linge, spot et moniteur. Les appareils peuvent être empilés par élévation ou placement sur support. Le mode Tester les appareils simule les écrans allumés/éteints ; la carte affiche aussi les états HA compatibles. L’exemple 2 demeure une maquette stylisée et approximative sans associations domotiques réelles.
+
+
+### Alpha 0.11 — Relevé coté V2
+
+L’exemple 2 est révisé selon les dimensions mesurées : enveloppe intérieure, cloisons, poutre, mobilier et appareils. Nouveau double quart tournant schématique, lave-vaisselle, grand meuble à composition asymétrique et trame de carrelage de 34,7 cm. 76 modèles. Les implantations et mesures non confirmées restent indicatives ; aucun plan d’exécution, photographie ni association HA réelle n’est publié.
