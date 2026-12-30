@@ -68,6 +68,9 @@ const wallUnit=apt.objects.find(o=>o.type==='creator_wall');if(wallUnit.w!==5.07
 const stair=apt.objects.find(o=>o.type==='doublequarterstairs');if(stair.w!==1.95||stair.d!==2.71||stair.h!==2.70)throw Error('stairs V2 dimensions');
 const utility=apt.rooms.find(o=>o.name==='Buanderie'),wc=apt.rooms.find(o=>o.name==='WC');if(utility.w!==2.09||utility.d!==1.42||wc.w!==1.26||wc.d!==1.45)throw Error('room V2 dimensions');
 if(apt.objects.filter(o=>o.type==='spot').length!==10)throw Error('V2 spot count');
+verts=[];furniture(stair);const side=stair.x+stair.w/2;
+for(let i=0;i<verts.length;i+=9)if(verts[i]>stair.x+.12&&verts[i+1]<1.7&&verts[i+2]<stair.z-.52)throw Error('upper stair overhang blocked');
+if(!partNames(stair).some(p=>p[0]==='oak'))throw Error('cabinet finish missing');
 const couch=apt.objects.find(o=>o.type==='cozy_sofa');
 if(Math.abs(7.4-couch.x-couch.w/2-.66)>1e-6||Math.abs(wallUnit.z-wallUnit.w/2)>1e-6||Math.abs(stair.z-stair.d/2-wallUnit.w)>1e-6)throw Error('V2.2 clearance or junction');
 for(const a of [-1,1,3,-3])if(apt.walls.filter(w=>w.id.startsWith('ext-')&&wallOccludes(w,a*Math.PI/4)).length!==2)throw Error('thick exterior wall visibility');
