@@ -1,5 +1,27 @@
 # 🏡 Raptor Home Design
 
+**Build your home, furniture by furniture, and turn it into a living Home Assistant dashboard.**
+
+[**Open the project website**](https://inter-raptor.github.io/RaptorHomeDesign/) · [**Launch the editor**](https://inter-raptor.github.io/RaptorHomeDesign/editor/index.html) · [**Try the dashboard demo**](https://inter-raptor.github.io/RaptorHomeDesign/card/preview.html)
+
+[English](docs/QUICKSTART.md#english) · [Français](docs/QUICKSTART.md#français) · [Deutsch](docs/QUICKSTART.md#deutsch) · [Español](docs/QUICKSTART.md#español) · [Italiano](docs/QUICKSTART.md#italiano)
+
+![Actual public editor screenshot](docs/raptor-guide-editor.jpg)
+
+Open-source, local-first isometric home designer. Draw your rooms, arrange the furniture, export a `.raptorhome` file and connect it to your Home Assistant dashboard using an experimental frontend card. No account, ChatGPT subscription or AI API required.
+
+**Public alpha 0.15:** The introduction site and illustrated beginner guide are available in five languages. The studio and card interface are currently French; full interface localization is planned. HACS is experimental and needs validation on a real installation. Use a separate test dashboard.
+
+- **Design:** create your rooms, doors, windows and furniture; use the 2D plan or interactive 3D where WebGL is available.
+- **Export:** save your editable `.raptorhome` project, or generate fixed images for lower-powered wall tablets.
+- **Connect:** import the project into the Raptor Home Design card and choose your Home Assistant entities visually. Keep commands disabled until associations are verified.
+
+Start with the [illustrated beginner guide](docs/QUICKSTART.md). The project is independently developed and MIT licensed.
+
+---
+
+# Présentation française et historique des versions
+
 **Construisez votre maison, meuble par meuble, et transformez-la en tableau de bord Home Assistant vivant.**
 
 Raptor Home Design est un projet libre de création de plans 3D isométriques, dans un style miniature cosy. L'objectif : dessiner une maison, la meubler facilement, l'exporter, puis piloter la domotique directement depuis le plan.
