@@ -2,7 +2,7 @@
 
 [English](#english) · [Français](#français) · [Deutsch](#deutsch) · [Español](#español) · [Italiano](#italiano)
 
-**Public alpha 0.15.** This guide uses real screenshots of the public, fictional demo. The screenshots and current editor are in French; the translations below explain the same controls. No ChatGPT account, subscription, API key or AI service is needed. HACS installation is experimental, not yet certified. Keep your existing dashboards.
+**Public alpha 0.15.** This guide uses real screenshots of the public, fictional demo. The screenshots and original editor are in French. You can also try the experimental [multilingual studio](https://inter-raptor.github.io/RaptorHomeDesign/editor/multilingual.html), which translates the main controls and common catalogue labels. Advanced labels and the Home Assistant card still need translation. No ChatGPT account, subscription, API key or AI service is needed. HACS installation is experimental, not yet certified. Keep your existing dashboards.
 
 ## English
 
@@ -35,7 +35,7 @@ Click **Exporter** and keep the downloaded `.raptorhome` file on your computer. 
 Prerequisites: a working Home Assistant installation, permission to edit dashboards, and HACS already installed for the easiest route.
 
 1. Back up your HA configuration. Create a separate test dashboard in **Settings → Dashboards**.
-2. In HACS, open the menu for custom repositories. Add `https://github.com/Inter-Raptor/RaptorHomeDesign` and select **Dashboard** (called Plugin in some versions).
+2. Use [**Open Raptor Home Design in HACS**](https://my.home-assistant.io/redirect/hacs_repository/?owner=Inter-Raptor&repository=RaptorHomeDesign&category=plugin) to open the custom repository directly on your own Home Assistant instance (requires HACS). If the link cannot open it, use the manual alternative: in HACS, open the menu for custom repositories. Add `https://github.com/Inter-Raptor/RaptorHomeDesign` and select **Dashboard** (called Plugin in some versions).
 3. Find **Raptor Home Design**, download it if offered, then reload the browser. The distribution is `dist/RaptorHomeDesign.js`. If HACS refuses the repository or cannot find the module, stop and use the [manual alternative](../card/README.md#méthode-manuelle-alternative); do not remove an existing resource.
 4. Edit your test dashboard, choose **Add card** and look for **Raptor Home Design**. Import your `.raptorhome` project in the card editor.
 
