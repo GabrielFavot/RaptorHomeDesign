@@ -10,11 +10,13 @@
 
 Open-source, local-first isometric home designer. Draw your rooms, arrange the furniture, export a `.raptorhome` file and connect it to your Home Assistant dashboard using an experimental frontend card. No account, ChatGPT subscription or AI API required.
 
-**Public alpha 0.15:** The introduction site and illustrated beginner guide are available in five languages. The studio and card interface are currently French; full interface localization is planned. HACS is experimental and needs validation on a real installation. Use a separate test dashboard.
+**Public alpha 0.15:** The introduction site and illustrated beginner guide are available in five languages. An experimental multilingual studio translates the main controls, properties and common catalogue items; remaining advanced labels and the Home Assistant card still use French. HACS is experimental and needs validation on a real installation. Use a separate test dashboard.
 
 - **Design:** create your rooms, doors, windows and furniture; use the 2D plan or interactive 3D where WebGL is available.
 - **Export:** save your editable `.raptorhome` project, or generate fixed images for lower-powered wall tablets.
 - **Connect:** import the project into the Raptor Home Design card and choose your Home Assistant entities visually. Keep commands disabled until associations are verified.
+
+**Experimental shortcuts:** [Try the multilingual studio](https://inter-raptor.github.io/RaptorHomeDesign/editor/multilingual.html) · [Open the repository in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=Inter-Raptor&repository=RaptorHomeDesign&category=plugin) (HACS must already be installed; test dashboard only).
 
 Start with the [illustrated beginner guide](docs/QUICKSTART.md). The project is independently developed and MIT licensed.
 
