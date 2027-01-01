@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 0.15-alpha — actualisation de l’appartement exemple
+
+- Le modèle de démonstration reflète le plan actuel : plantes, parcours des chats, atelier et meubles actualisés, sans sapin de Noël.
+- 131 objets éditables, dont les nouvelles figurines et accessoires pour chats ; aucune entité Home Assistant, image privée ou donnée personnelle.
+- Même exemple dans les deux éditeurs, le fichier portable et la carte de prévisualisation.
+
 ## 0.15-alpha
 
 - 233 modèles originaux : les 96 précédents conservés, 137 ajouts (mobilier, décoration, extérieur, appareils, atelier, animaux, personnages et éclairages).
